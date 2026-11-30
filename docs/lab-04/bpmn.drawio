@@ -1,0 +1,602 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="interview-bpmn" name="Отклик и запись">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1390" pageHeight="1054" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Отклик и запись на собеседование" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=29;fontColor=#20262B;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="20" width="1318" height="42" />
+        </mxCell>
+        <mxCell id="process" value="" style="shape=rectangle;html=1;fillColor=#FFFFFF;strokeColor=#ADB8BD;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="81" width="1318" height="906" />
+        </mxCell>
+        <mxCell id="applicant" value="" style="shape=rectangle;html=1;fillColor=none;strokeColor=#ADB8BD;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="390" height="906" />
+        </mxCell>
+        <mxCell id="applicant-header" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="applicant" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="390" height="34" />
+        </mxCell>
+        <mxCell id="applicant-name" value="Кандидат" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=1;" vertex="1" parent="applicant" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="390" height="34" />
+        </mxCell>
+        <mxCell id="service" value="" style="shape=rectangle;html=1;fillColor=none;strokeColor=#ADB8BD;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="390" y="0" width="536" height="906" />
+        </mxCell>
+        <mxCell id="service-header" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="service" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="536" height="34" />
+        </mxCell>
+        <mxCell id="service-name" value="Сервис" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=1;" vertex="1" parent="service" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="536" height="34" />
+        </mxCell>
+        <mxCell id="employer" value="" style="shape=rectangle;html=1;fillColor=none;strokeColor=#ADB8BD;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="926" y="0" width="392" height="906" />
+        </mxCell>
+        <mxCell id="employer-header" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="employer" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="392" height="34" />
+        </mxCell>
+        <mxCell id="employer-name" value="Работодатель" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=1;" vertex="1" parent="employer" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="392" height="34" />
+        </mxCell>
+        <mxCell id="start" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.4;" vertex="1" parent="applicant" connectable="1">
+          <mxGeometry as="geometry" x="159" y="54" width="26" height="26" />
+        </mxCell>
+        <mxCell id="start-label" value="Вакансия открыта" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="applicant" connectable="0">
+          <mxGeometry as="geometry" x="196" y="54" width="168" height="26" />
+        </mxCell>
+        <mxCell id="apply" value="Откликнуться впервые" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="applicant" connectable="1">
+          <mxGeometry as="geometry" x="76" y="104" width="192" height="54" />
+        </mxCell>
+        <mxCell id="waiting" value="Сохранить отклик WAITING" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="117" y="104" width="224" height="54" />
+        </mxCell>
+        <mxCell id="review" value="Рассмотреть отклик&lt;br&gt;в разделе «Отклики»" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="employer" connectable="1">
+          <mxGeometry as="geometry" x="78" y="104" width="224" height="54" />
+        </mxCell>
+        <mxCell id="decision" value="×" style="rhombus;perimeter=rhombusPerimeter;html=1;align=center;verticalAlign=middle;fillColor=#EDF2F3;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=25;fontColor=#3B606E;" vertex="1" parent="employer" connectable="1">
+          <mxGeometry as="geometry" x="171" y="203" width="38" height="38" />
+        </mxCell>
+        <mxCell id="decision-label" value="Решение по отклику" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="1143" y="211" width="156" height="22" />
+        </mxCell>
+        <mxCell id="approve" value="Установить APPROVED" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="127" y="195" width="205" height="54" />
+        </mxCell>
+        <mxCell id="decline" value="Установить DECLINED" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="271" y="274" width="229" height="54" />
+        </mxCell>
+        <mxCell id="see-declined" value="Увидеть статус отклика" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="applicant" connectable="1">
+          <mxGeometry as="geometry" x="156" y="274" width="191" height="54" />
+        </mxCell>
+        <mxCell id="declined-end" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=3;" vertex="1" parent="applicant" connectable="1">
+          <mxGeometry as="geometry" x="238" y="354" width="26" height="26" />
+        </mxCell>
+        <mxCell id="approve-branch" value="Одобрить" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="951" y="197" width="125" height="22" />
+        </mxCell>
+        <mxCell id="decline-branch" value="Отклонить" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="985" y="276" width="120" height="22" />
+        </mxCell>
+        <mxCell id="open-slots" value="Открыть раздел&lt;br&gt;«Свободные слоты»" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="applicant" connectable="1">
+          <mxGeometry as="geometry" x="14" y="195" width="194" height="54" />
+        </mxCell>
+        <mxCell id="find-slots" value="Проверить свой APPROVED&lt;br&gt;и найти доступные слоты" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="64" y="404" width="261" height="54" />
+        </mxCell>
+        <mxCell id="list-choice" value="×" style="rhombus;perimeter=rhombusPerimeter;html=1;align=center;verticalAlign=middle;fillColor=#EDF2F3;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=25;fontColor=#3B606E;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="175" y="496" width="38" height="38" />
+        </mxCell>
+        <mxCell id="list-label" value="Доступ и наличие слотов" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="614" y="464" width="181" height="22" />
+        </mxCell>
+        <mxCell id="no-access" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=3;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="418" y="502" width="26" height="26" />
+        </mxCell>
+        <mxCell id="no-access-branch" value="Нет APPROVED" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="639" y="490" width="144" height="22" />
+        </mxCell>
+        <mxCell id="no-access-label" value="Запись недоступна" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="732" y="536" width="178" height="22" />
+        </mxCell>
+        <mxCell id="no-slots" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=3;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="181" y="571" width="26" height="26" />
+        </mxCell>
+        <mxCell id="empty-branch" value="Список пуст" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="603" y="540" width="118" height="22" />
+        </mxCell>
+        <mxCell id="empty-label" value="Свободных слотов нет" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="612" y="573" width="180" height="22" />
+        </mxCell>
+        <mxCell id="available-branch" value="Есть свободные слоты" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="190" y="489" width="183" height="22" />
+        </mxCell>
+        <mxCell id="select" value="Выбрать время" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="applicant" connectable="1">
+          <mxGeometry as="geometry" x="76" y="569" width="192" height="54" />
+        </mxCell>
+        <mxCell id="confirm" value="Подтвердить запись" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="applicant" connectable="1">
+          <mxGeometry as="geometry" x="76" y="648" width="192" height="54" />
+        </mxCell>
+        <mxCell id="book" value="Проверить слот и расписание кандидата, сохранить запись" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="61" y="648" width="266" height="54" />
+        </mxCell>
+        <mxCell id="book-result" value="×" style="rhombus;perimeter=rhombusPerimeter;html=1;align=center;verticalAlign=middle;fillColor=#EDF2F3;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=25;fontColor=#3B606E;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="175" y="746" width="38" height="38" />
+        </mxCell>
+        <mxCell id="book-result-label" value="Результат" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="607" y="713" width="103" height="22" />
+        </mxCell>
+        <mxCell id="current" value="Увидеть подтверждение&lt;br&gt;в «Текущей записи»" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="applicant" connectable="1">
+          <mxGeometry as="geometry" x="67" y="738" width="211" height="54" />
+        </mxCell>
+        <mxCell id="booked-end" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=3;" vertex="1" parent="applicant" connectable="1">
+          <mxGeometry as="geometry" x="159" y="831" width="26" height="26" />
+        </mxCell>
+        <mxCell id="booked-branch" value="Запись создана" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="411" y="739" width="140" height="22" />
+        </mxCell>
+        <mxCell id="refresh" value="Сообщить причину&lt;br&gt;и обновить слоты" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="301" y="738" width="167" height="54" />
+        </mxCell>
+        <mxCell id="refresh-branch" value="Слот изменился, удалён&lt;br&gt;или стал недоступен" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="667" y="702" width="212" height="34" />
+        </mxCell>
+        <mxCell id="book-denied" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=3;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="181" y="835" width="26" height="26" />
+        </mxCell>
+        <mxCell id="denied-branch" value="Нет APPROVED или по отклику&lt;br&gt;уже есть запись без отмены" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="608" y="795" width="253" height="37" />
+        </mxCell>
+        <mxCell id="denied-label" value="Запись не создана" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="610" y="838" width="176" height="22" />
+        </mxCell>
+        <mxCell id="flow-start-apply" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="start" target="apply">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-apply-waiting" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="process" source="apply" target="waiting">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-waiting-review" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="process" source="waiting" target="review">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-review-decision" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="review" target="decision">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-decision-approve" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="process" source="decision" target="approve">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-approve-open-slots" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="process" source="approve" target="open-slots">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-decline-see-declined" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="process" source="decline" target="see-declined">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-see-declined-declined-end" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="see-declined" target="declined-end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-find-slots-list-choice" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="find-slots" target="list-choice">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-list-choice-no-access" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="process" source="list-choice" target="no-access">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-list-choice-no-slots" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="list-choice" target="no-slots">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-select-confirm" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="select" target="confirm">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-confirm-book" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="process" source="confirm" target="book">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-book-book-result" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="book" target="book-result">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-book-result-current" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="process" source="book-result" target="current">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-current-booked-end" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="current" target="booked-end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-book-result-refresh" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="process" source="book-result" target="refresh">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-book-result-book-denied" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="book-result" target="book-denied">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-decision-decline" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="process" source="decision" target="decline">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1116" y="301" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-open-slots-find-slots" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="process" source="open-slots" target="find-slots">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="111" y="431" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-list-choice-select" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="process" source="list-choice" target="select">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="172" y="515" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-refresh-find-slots" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="process" source="refresh" target="find-slots">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="899" y="765" />
+              <mxPoint x="899" y="431" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="history-guard" value="Повторный отклик возвращает статус WAITING, если нет неотменённой записи. Любая запись в истории блокирует удаление вакансии." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="1000" width="1318" height="24" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="schedule-bpmn" name="Управление расписанием">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1400" pageHeight="828" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Управление расписанием" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=29;fontColor=#20262B;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="20" width="1328" height="42" />
+        </mxCell>
+        <mxCell id="process" value="" style="shape=rectangle;html=1;fillColor=#FFFFFF;strokeColor=#ADB8BD;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="81" width="1328" height="675" />
+        </mxCell>
+        <mxCell id="employer" value="" style="shape=rectangle;html=1;fillColor=none;strokeColor=#ADB8BD;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="1328" height="307" />
+        </mxCell>
+        <mxCell id="employer-header" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="employer" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="150" height="307" />
+        </mxCell>
+        <mxCell id="employer-name" value="Работодатель" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=1;" vertex="1" parent="employer" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="150" height="307" />
+        </mxCell>
+        <mxCell id="service" value="" style="shape=rectangle;html=1;fillColor=none;strokeColor=#ADB8BD;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="0" y="307" width="1328" height="368" />
+        </mxCell>
+        <mxCell id="service-header" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="service" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="150" height="368" />
+        </mxCell>
+        <mxCell id="service-name" value="Сервис" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=1;" vertex="1" parent="service" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="150" height="368" />
+        </mxCell>
+        <mxCell id="start" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.4;" vertex="1" parent="employer" connectable="1">
+          <mxGeometry as="geometry" x="726" y="31" width="26" height="26" />
+        </mxCell>
+        <mxCell id="start-label" value="Расписание открыто" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="employer" connectable="0">
+          <mxGeometry as="geometry" x="763" y="31" width="220" height="26" />
+        </mxCell>
+        <mxCell id="choose-action" value="Выбрать действие" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="employer" connectable="1">
+          <mxGeometry as="geometry" x="643" y="84" width="192" height="54" />
+        </mxCell>
+        <mxCell id="action" value="×" style="rhombus;perimeter=rhombusPerimeter;html=1;align=center;verticalAlign=middle;fillColor=#EDF2F3;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=25;fontColor=#3B606E;" vertex="1" parent="employer" connectable="1">
+          <mxGeometry as="geometry" x="720" y="157" width="38" height="38" />
+        </mxCell>
+        <mxCell id="flow-start-choose-action" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="start" target="choose-action">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-choose-action-action" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="choose-action" target="action">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="publish" value="Опубликовать слот" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="employer" connectable="1">
+          <mxGeometry as="geometry" x="185" y="233" width="224" height="54" />
+        </mxCell>
+        <mxCell id="publish-check" value="Проверить, что начало&lt;br&gt;и закрытие записи впереди" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="170" y="47" width="254" height="94" />
+        </mxCell>
+        <mxCell id="flow-action-publish" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="process" source="action" target="publish">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="297" y="176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-publish-publish-check" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="publish" target="publish-check">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="cutoff" value="Изменить срок" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="employer" connectable="1">
+          <mxGeometry as="geometry" x="480" y="233" width="224" height="54" />
+        </mxCell>
+        <mxCell id="cutoff-check" value="Изменить срок до начала&lt;br&gt;неотменённого слота.&lt;br&gt;Записи сохраняются" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="465" y="47" width="254" height="94" />
+        </mxCell>
+        <mxCell id="flow-action-cutoff" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.25;exitY=0.75;entryX=0.5;entryY=0;" edge="1" parent="process" source="action" target="cutoff">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="729.5" y="211" />
+              <mxPoint x="592" y="211" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-cutoff-cutoff-check" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="cutoff" target="cutoff-check">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="duration" value="Изменить длительность" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="employer" connectable="1">
+          <mxGeometry as="geometry" x="775" y="233" width="224" height="54" />
+        </mxCell>
+        <mxCell id="duration-check" value="Изменить длительность,&lt;br&gt;если слот свободен, не отменён&lt;br&gt;и ещё не начался" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="760" y="47" width="254" height="94" />
+        </mxCell>
+        <mxCell id="flow-action-duration" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.75;exitY=0.75;entryX=0.5;entryY=0;" edge="1" parent="process" source="action" target="duration">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="748.5" y="211" />
+              <mxPoint x="887" y="211" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-duration-duration-check" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="duration" target="duration-check">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="move-delete" value="Перенести или удалить" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="employer" connectable="1">
+          <mxGeometry as="geometry" x="1070" y="233" width="224" height="54" />
+        </mxCell>
+        <mxCell id="move-delete-check" value="Перенести или удалить слот&lt;br&gt;без истории записей.&lt;br&gt;Перенос — на будущее время" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="1055" y="47" width="254" height="94" />
+        </mxCell>
+        <mxCell id="flow-action-move-delete" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="process" source="action" target="move-delete">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1182" y="176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-move-delete-move-delete-check" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="move-delete" target="move-delete-check">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="merge" value="×" style="rhombus;perimeter=rhombusPerimeter;html=1;align=center;verticalAlign=middle;fillColor=#EDF2F3;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=25;fontColor=#3B606E;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="720" y="203" width="38" height="38" />
+        </mxCell>
+        <mxCell id="flow-publish-check-merge" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" edge="1" parent="process" source="publish-check" target="merge">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="297" y="529" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-cutoff-check-merge" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.25;entryY=0.25;" edge="1" parent="process" source="cutoff-check" target="merge">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="592" y="487" />
+              <mxPoint x="729.5" y="487" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-duration-check-merge" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.75;entryY=0.25;" edge="1" parent="process" source="duration-check" target="merge">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="887" y="487" />
+              <mxPoint x="748.5" y="487" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="flow-move-delete-check-merge" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="process" source="move-delete-check" target="merge">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1182" y="529" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="result" value="×" style="rhombus;perimeter=rhombusPerimeter;html=1;align=center;verticalAlign=middle;fillColor=#EDF2F3;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=25;fontColor=#3B606E;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="720" y="275" width="38" height="38" />
+        </mxCell>
+        <mxCell id="flow-merge-result" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="merge" target="result">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="result-label" value="Операция выполнена?" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="464" y="555" width="237" height="22" />
+        </mxCell>
+        <mxCell id="updated" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=3;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="396" y="281" width="26" height="26" />
+        </mxCell>
+        <mxCell id="rejected" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=3;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="1056" y="281" width="26" height="26" />
+        </mxCell>
+        <mxCell id="flow-result-updated" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="process" source="result" target="updated">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-result-rejected" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="process" source="result" target="rejected">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="yes-branch" value="Да" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="560" y="574" width="52" height="22" />
+        </mxCell>
+        <mxCell id="no-branch" value="Нет" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="868" y="574" width="52" height="22" />
+        </mxCell>
+        <mxCell id="updated-label" value="Расписание обновлено" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="293" y="628" width="232" height="22" />
+        </mxCell>
+        <mxCell id="rejected-label" value="Показана причина отказа" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="933" y="628" width="272" height="22" />
+        </mxCell>
+        <mxCell id="checks-note" value="Сервис проверяет владельца вакансии. Длительность и срок записи задаются целыми минутами. Длительность от 1 минуты, срок закрытия от 0 минут." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="775" width="1310" height="27" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cancellation-bpmn" name="Отмена и история">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1420" pageHeight="767" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Отмена записи и история" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=29;fontColor=#20262B;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="20" width="1348" height="42" />
+        </mxCell>
+        <mxCell id="process" value="" style="shape=rectangle;html=1;fillColor=#FFFFFF;strokeColor=#ADB8BD;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="81" width="1348" height="577" />
+        </mxCell>
+        <mxCell id="applicant" value="" style="shape=rectangle;html=1;fillColor=none;strokeColor=#ADB8BD;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="334" height="577" />
+        </mxCell>
+        <mxCell id="applicant-header" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="applicant" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="334" height="34" />
+        </mxCell>
+        <mxCell id="applicant-name" value="Кандидат" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=1;" vertex="1" parent="applicant" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="334" height="34" />
+        </mxCell>
+        <mxCell id="service" value="" style="shape=rectangle;html=1;fillColor=none;strokeColor=#ADB8BD;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="334" y="0" width="680" height="577" />
+        </mxCell>
+        <mxCell id="service-header" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="service" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="680" height="34" />
+        </mxCell>
+        <mxCell id="service-name" value="Сервис" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=1;" vertex="1" parent="service" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="680" height="34" />
+        </mxCell>
+        <mxCell id="employer" value="" style="shape=rectangle;html=1;fillColor=none;strokeColor=#ADB8BD;container=1;recursiveResize=0;collapsible=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="1014" y="0" width="334" height="577" />
+        </mxCell>
+        <mxCell id="employer-header" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="employer" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="334" height="34" />
+        </mxCell>
+        <mxCell id="employer-name" value="Работодатель" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=1;" vertex="1" parent="employer" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="334" height="34" />
+        </mxCell>
+        <mxCell id="applicant-start" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.4;" vertex="1" parent="applicant" connectable="1">
+          <mxGeometry as="geometry" x="154" y="68" width="26" height="26" />
+        </mxCell>
+        <mxCell id="applicant-start-label" value="Есть своя запись" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="applicant" connectable="0">
+          <mxGeometry as="geometry" x="190" y="68" width="140" height="26" />
+        </mxCell>
+        <mxCell id="applicant-action" value="Отменить запись" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="applicant" connectable="1">
+          <mxGeometry as="geometry" x="53" y="138" width="229" height="54" />
+        </mxCell>
+        <mxCell id="applicant-check" value="Проверить владельца записи,&lt;br&gt;её состояние и время начала" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="74" y="138" width="245" height="54" />
+        </mxCell>
+        <mxCell id="applicant-allowed" value="×" style="rhombus;perimeter=rhombusPerimeter;html=1;align=center;verticalAlign=middle;fillColor=#EDF2F3;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=25;fontColor=#3B606E;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="177" y="259" width="38" height="38" />
+        </mxCell>
+        <mxCell id="applicant-gate-label" value="Можно отменить?" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="367" y="225" width="146" height="22" />
+        </mxCell>
+        <mxCell id="applicant-denied" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=3;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="37" y="265" width="26" height="26" />
+        </mxCell>
+        <mxCell id="applicant-denied-branch" value="Нет" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="435" y="254" width="45" height="22" />
+        </mxCell>
+        <mxCell id="applicant-denied-label" value="Отказ в отмене" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="338" y="299" width="116" height="22" />
+        </mxCell>
+        <mxCell id="applicant-allowed-branch" value="Да" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="544" y="308" width="37" height="22" />
+        </mxCell>
+        <mxCell id="applicant-save" value="Сохранить время отмены&lt;br&gt;у записи" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="72" y="351" width="248" height="54" />
+        </mxCell>
+        <mxCell id="applicant-history" value="Увидеть отмену в разделе&lt;br&gt;«Моя история записей»" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="applicant" connectable="1">
+          <mxGeometry as="geometry" x="42" y="351" width="250" height="54" />
+        </mxCell>
+        <mxCell id="applicant-done" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=3;" vertex="1" parent="applicant" connectable="1">
+          <mxGeometry as="geometry" x="154" y="462" width="26" height="26" />
+        </mxCell>
+        <mxCell id="applicant-done-label" value="Отмена сохранена" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="applicant" connectable="0">
+          <mxGeometry as="geometry" x="67" y="496" width="200" height="21" />
+        </mxCell>
+        <mxCell id="flow-applicant-start-applicant-action" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="applicant-start" target="applicant-action">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-applicant-action-applicant-check" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="process" source="applicant-action" target="applicant-check">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-applicant-check-applicant-allowed" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="applicant-check" target="applicant-allowed">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-applicant-allowed-applicant-denied" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="process" source="applicant-allowed" target="applicant-denied">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-applicant-allowed-applicant-save" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="applicant-allowed" target="applicant-save">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-applicant-save-applicant-history" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="process" source="applicant-save" target="applicant-history">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-applicant-history-applicant-done" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="applicant-history" target="applicant-done">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="employer-start" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.4;" vertex="1" parent="employer" connectable="1">
+          <mxGeometry as="geometry" x="154" y="68" width="26" height="26" />
+        </mxCell>
+        <mxCell id="employer-start-label" value="Есть запись&lt;br&gt;на слот вакансии" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="employer" connectable="0">
+          <mxGeometry as="geometry" x="12" y="61" width="130" height="40" />
+        </mxCell>
+        <mxCell id="employer-action" value="Подтвердить отмену&lt;br&gt;собеседования" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="employer" connectable="1">
+          <mxGeometry as="geometry" x="53" y="138" width="229" height="54" />
+        </mxCell>
+        <mxCell id="employer-check" value="Проверить владельца вакансии,&lt;br&gt;состояние записи и время начала" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="362" y="138" width="245" height="54" />
+        </mxCell>
+        <mxCell id="employer-allowed" value="×" style="rhombus;perimeter=rhombusPerimeter;html=1;align=center;verticalAlign=middle;fillColor=#EDF2F3;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=25;fontColor=#3B606E;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="465" y="259" width="38" height="38" />
+        </mxCell>
+        <mxCell id="employer-gate-label" value="Можно отменить?" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="837" y="225" width="146" height="22" />
+        </mxCell>
+        <mxCell id="employer-denied" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=3;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="617" y="265" width="26" height="26" />
+        </mxCell>
+        <mxCell id="employer-denied-branch" value="Нет" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="866" y="254" width="45" height="22" />
+        </mxCell>
+        <mxCell id="employer-denied-label" value="Отказ в отмене" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="897" y="299" width="116" height="22" />
+        </mxCell>
+        <mxCell id="employer-allowed-branch" value="Да" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="832" y="308" width="37" height="22" />
+        </mxCell>
+        <mxCell id="employer-save" value="Отменить запись и слот.&lt;br&gt;Отметить отмену работодателем" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="service" connectable="1">
+          <mxGeometry as="geometry" x="360" y="351" width="248" height="54" />
+        </mxCell>
+        <mxCell id="employer-history" value="Увидеть отметку об отмене&lt;br&gt;в разделе «Расписание»" style="rounded=1;absoluteArcSize=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=1.3;fontFamily=Arial;fontSize=15;fontColor=#20262B;spacing=4;" vertex="1" parent="employer" connectable="1">
+          <mxGeometry as="geometry" x="42" y="351" width="250" height="54" />
+        </mxCell>
+        <mxCell id="employer-done" value="" style="ellipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;strokeColor=#3B606E;strokeWidth=3;" vertex="1" parent="employer" connectable="1">
+          <mxGeometry as="geometry" x="154" y="462" width="26" height="26" />
+        </mxCell>
+        <mxCell id="employer-done-label" value="Отмена сохранена" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="employer" connectable="0">
+          <mxGeometry as="geometry" x="67" y="496" width="200" height="21" />
+        </mxCell>
+        <mxCell id="flow-employer-start-employer-action" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="employer-start" target="employer-action">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-employer-action-employer-check" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="process" source="employer-action" target="employer-check">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-employer-check-employer-allowed" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="employer-check" target="employer-allowed">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-employer-allowed-employer-denied" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="process" source="employer-allowed" target="employer-denied">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-employer-allowed-employer-save" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="employer-allowed" target="employer-save">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-employer-save-employer-history" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="process" source="employer-save" target="employer-history">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="flow-employer-history-employer-done" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.4;startArrow=none;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="process" source="employer-history" target="employer-done">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="transaction-note" value="Проверки и сохранение выполняются под блокировкой вакансии. В истории остаётся интервал на момент записи." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="process" connectable="0">
+          <mxGeometry as="geometry" x="365" y="478" width="620" height="50" />
+        </mxCell>
+        <mxCell id="applicant-effect" value="После отмены кандидатом слот снова доступен, пока открыт срок записи." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="677" width="640" height="35" />
+        </mxCell>
+        <mxCell id="employer-effect" value="После отмены работодателем слот закрыт, а кандидат видит отметку в истории." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="719" y="677" width="654" height="35" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

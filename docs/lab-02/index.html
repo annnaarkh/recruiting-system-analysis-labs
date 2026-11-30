@@ -1,0 +1,1732 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Подбор персонала — лабораторная работа №2</title>
+    <style>
+        :root {
+            font-family: system-ui, sans-serif;
+            color: #202630;
+            background: #f6f7f9;
+            line-height: 1.5;
+            --surface: #fff;
+            --text: #202630;
+            --muted: #515c69;
+            --border: #dce1e7;
+            --accent: #245591;
+            --accent-dark: #173c6b;
+            --accent-light: #e8f0fa;
+        }
+
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body { margin: 0; }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        button, input, select, textarea { font: inherit; }
+        button { cursor: pointer; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .shell { width: min(71rem, calc(100% - 3rem)); margin-inline: auto; }
+        .topbar { background: var(--surface); border-bottom: 1px solid var(--border); }
+        .topbar-inner, .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .topbar-inner { min-height: 3.65rem; gap: .25rem 1rem; flex-wrap: wrap; padding-block: .35rem; }
+        .brand-title { margin-right: .4rem; font-weight: 750; }
+        .top-nav { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: .2rem .55rem; }
+        .top-nav .text-button { padding-inline: .5rem; font-size: .875rem; }
+        .top-nav .text-button[aria-current="page"] { color: var(--text); background: var(--accent-light); }
+        .topbar [data-action="open-demo"] { font-size: .875rem; }
+        .small { color: var(--muted); font-size: .875rem; }
+        .text-button {
+            border: 0;
+            border-radius: .35rem;
+            background: none;
+            padding: .42rem .25rem;
+            color: var(--accent-dark);
+            text-underline-offset: .2em;
+            font-weight: 650;
+        }
+        .text-button:hover { text-decoration: underline; }
+        main { padding-top: 1.15rem; }
+        .page-back { margin-bottom: .65rem; }
+        .demo-dialog {
+            width: min(29rem, calc(100% - 1.5rem));
+            max-height: calc(100% - 1.5rem);
+            margin: auto;
+            color: var(--text);
+        }
+        .demo-dialog::backdrop { background: #20263080; }
+        .demo-accounts { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
+        .demo-accounts button[aria-pressed="true"] {
+            border-color: #b7c8df;
+            background: var(--accent-light);
+            color: var(--accent-dark);
+        }
+        .demo-guide { margin-top: 1rem; font-size: .875rem; }
+        .demo-guide summary {
+            cursor: pointer;
+            color: var(--accent-dark);
+            font-weight: 650;
+            min-height: 2rem;
+            padding: .35rem .2rem;
+        }
+        .guide-content { padding-left: 1.35rem; margin: .3rem 0 0; }
+        .guide-content li + li { margin-top: .4rem; }
+        .page-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: .45rem 1.2rem;
+            flex-wrap: wrap;
+            padding-block: .55rem .15rem;
+        }
+        .page-heading h1 { min-width: 0; overflow-wrap: anywhere; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+        .timezone { color: var(--muted); font-size: .8rem; }
+        .timezone dt, .timezone dd { display: inline; }
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1.64fr) minmax(0, 1fr);
+            align-items: start;
+            gap: 1.1rem;
+            margin-block: 1.1rem;
+        }
+        .card {
+            min-width: 0;
+            padding: clamp(1rem, 2.35vw, 1.65rem);
+            border: 1px solid var(--border);
+            border-radius: .55rem;
+            background: var(--surface);
+        }
+        .wide { grid-column: 1 / -1; }
+        .form-card { grid-column: 1 / -1; width: min(100%, 38rem); }
+        .edit-form { display: grid; gap: .85rem; }
+        .edit-form .action-row { margin-top: 0; }
+        .edit-form .notice { margin: 0; }
+        .details-list { display: grid; gap: .8rem; }
+        .details-list dt { font-size: .875rem; color: var(--muted); }
+        .details-list dd, .resume-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .response-row { align-items: flex-start; flex-wrap: wrap; }
+        .response-row .action-row { margin-top: .35rem; }
+        .response-row details { margin-top: .4rem; }
+        .response-row summary { cursor: pointer; color: var(--accent-dark); font-size: .875rem; }
+        .resume-text { max-width: 54ch; margin-top: .3rem; }
+        .vacancy-tabs { margin-top: 1.1rem; }
+        .vacancy-tabs .segmented { margin-bottom: 0; }
+        .directory-tools { display: flex; align-items: end; gap: .7rem; flex-wrap: wrap; }
+        .directory-search { flex: 0 1 28rem; }
+        .directory-status { flex: 0 1 15rem; }
+        .directory-results { margin-top: 1rem; }
+        .directory-summary { margin-bottom: .45rem; }
+        .directory-summary:empty { margin-bottom: 0; }
+        .directory-list { list-style: none; padding: 0; margin: 0; }
+        .directory-list > li { border-top: 1px solid var(--border); }
+        .directory-row {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: .35rem 1rem;
+            min-height: 3.8rem;
+            padding: .65rem .6rem;
+            border: 0;
+            border-radius: .45rem;
+            background: transparent;
+            color: var(--text);
+            text-align: left;
+        }
+        button.directory-row:hover { background: #eff4fa; }
+        .directory-row-title { display: block; font-weight: 700; overflow-wrap: anywhere; }
+        .directory-row-end { display: flex; align-items: center; justify-content: flex-end; gap: .4rem .8rem; }
+        .directory-row-end .small { white-space: nowrap; }
+        .directory-arrow { color: var(--accent-dark); font-size: 1.25rem; }
+        .pagination { display: flex; justify-content: space-between; gap: .5rem; margin-top: .75rem; }
+        .pagination button:disabled { visibility: hidden; }
+        .section-heading { gap: .6rem 1rem; align-items: start; flex-wrap: wrap; margin-bottom: 1.08rem; }
+        .section-heading h2 { font-size: 1.25rem; letter-spacing: -.025em; line-height: 1.28; }
+        .section-heading p { margin-top: .26rem; }
+        .pill {
+            display: inline-block;
+            vertical-align: middle;
+            width: fit-content;
+            padding: .23rem .57rem;
+            border-radius: .42rem;
+            color: #474360;
+            background: #efedf6;
+            font-size: .75rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .pill.green { color: #12583f; background: #e1f5eb; }
+        .pill.purple { color: var(--accent-dark); background: var(--accent-light); }
+        .pill.amber { color: #784407; background: #fff1d6; }
+        .pill.red { color: #8b2340; background: #fbeaf0; }
+        .segmented { display: inline-flex; flex-wrap: wrap; gap: .2rem; margin-bottom: .9rem; border-radius: .45rem; padding: .2rem; background: #e9edf2; }
+        .segmented button {
+            border: 1px solid transparent;
+            border-radius: .47rem;
+            padding: .34rem .68rem;
+            background: transparent;
+            color: var(--muted);
+            font-size: .81rem;
+            font-weight: 650;
+        }
+        .segmented button[aria-pressed="true"] { background: white; border-color: var(--border); color: var(--text); }
+        .day + .day { margin-top: .83rem; }
+        .day-heading { color: var(--muted); font-size: .83rem; font-weight: 700; }
+        .slot-list, .history-list { list-style: none; padding: 0; margin: 0; }
+        .slot-list { margin-top: .37rem; }
+        .slot {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: .15rem .75rem;
+            min-height: 3.35rem;
+            border: 1px solid var(--border);
+            border-radius: .65rem;
+            padding: .45rem .7rem .45rem .85rem;
+        }
+        .slot + .slot { margin-top: .35rem; }
+        .slot.selected { border-color: #87a7ce; background: #f3f7fc; }
+        .slot-time { color: var(--text); font-weight: 750; font-variant-numeric: tabular-nums; }
+        .slot-state { display: grid; justify-items: end; gap: .12rem; }
+        .slot-state .text-button { padding: .18rem 0; font-size: .79rem; }
+        .slot-actions { display: flex; gap: .65rem; }
+        .text-button.delete-slot { color: #922742; }
+        .button {
+            min-height: 2.65rem;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid transparent;
+            border-radius: .58rem;
+            padding: .53rem .78rem;
+            font-size: .875rem;
+            font-weight: 700;
+        }
+        .primary { color: white; background: var(--accent); }
+        .primary:hover { background: var(--accent-dark); }
+        .outline { border-color: #b7c8df; color: var(--accent-dark); background: var(--surface); }
+        .outline:hover { background: var(--accent-light); }
+        .button.choose { min-height: 2.35rem; padding: .38rem .67rem; }
+        .button.choose[aria-pressed="true"] { background: var(--accent-light); }
+        .danger { color: #922742; background: #fff; border-color: #efc9d4; }
+        .danger:hover { background: #fdf1f5; }
+        .full { width: 100%; }
+        .field-label { display: block; margin-bottom: .4rem; font-size: .875rem; font-weight: 700; }
+        input, select, textarea {
+            min-height: 2.85rem;
+            width: 100%;
+            min-width: 0;
+            padding: .52rem .62rem;
+            border: 1px solid #b9c3cf;
+            border-radius: .58rem;
+            background: white;
+            color: var(--text);
+            font-size: .92rem;
+        }
+        textarea { display: block; resize: vertical; }
+        input[aria-invalid="true"] { border-color: #ad3f55; }
+        .field-help { margin-top: .35rem; }
+        #publish-form input + .field-label { margin-top: .8rem; }
+        #publish-button { margin-top: 1.05rem; }
+        #slot-edit-form .action-row { margin-top: .85rem; }
+        .edit-slot-time { margin-bottom: .85rem; }
+        .notice, .empty, .selection, .booking-card { border-radius: .66rem; padding: .76rem .85rem; }
+        .notice { margin-bottom: .8rem; font-size: .875rem; }
+        .notice.success { background: #e9f8f0; color: #12583f; border: 1px solid #c4e6d6; }
+        .notice.error { background: #fdf0f3; color: #85223d; border: 1px solid #f0cdd8; }
+        .empty { color: var(--muted); background: #f3f5f7; font-size: .88rem; }
+        .empty strong { display: block; color: var(--text); font-size: .95rem; margin-bottom: .2rem; }
+        .selection { border: 1px solid #b7c8df; background: #f3f7fc; margin-bottom: .85rem; }
+        .selection h3, .booking-card h3 { font-size: 1rem; line-height: 1.3; }
+        .selection p, .booking-card p { margin-top: .22rem; }
+        .action-row { display: flex; align-items: center; flex-wrap: wrap; gap: .38rem .65rem; margin-top: .75rem; }
+        .booking-card { background: #f1f5fa; }
+        .booking-card .pill { margin-bottom: .55rem; }
+        .booking-card button { margin-top: .85rem; }
+        .booking-card .empty { margin-top: .64rem; padding: 0; background: none; }
+        .history-item {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, .7fr) auto;
+            align-items: center;
+            gap: .36rem 1rem;
+            border-top: 1px solid var(--border);
+            padding-block: .7rem;
+        }
+        .history-item.personal { grid-template-columns: minmax(0, 1fr) auto; }
+        .history-item:last-child { padding-bottom: .1rem; }
+        .history-item .history-state { text-align: right; }
+        .history-item .small { margin-top: .1rem; }
+        .footer { padding: .35rem 0 1.45rem; }
+
+        @media (max-width: 46rem) {
+            .workspace { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        @media (max-width: 32rem) {
+            .shell { width: calc(100% - 1.4rem); }
+            .top-nav { order: 1; flex-basis: 100%; gap: .15rem .25rem; }
+            .top-nav .text-button { padding-inline: .32rem; font-size: .82rem; }
+            main { padding-top: .7rem; }
+            .vacancy-tabs { margin-top: .7rem; }
+            .directory-search { flex-basis: 100%; }
+            .directory-status { flex: 1 1 100%; }
+            .directory-row { gap: .35rem .65rem; }
+            .directory-row-end { gap: .4rem; }
+            .directory-row.application {
+                position: relative;
+                flex-direction: column;
+                align-items: flex-start;
+                padding-right: 1.75rem;
+            }
+            .application .directory-arrow { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); }
+            .response-row .directory-row-title { flex-basis: auto; }
+            .workspace { gap: .7rem; margin-block: .7rem; }
+            .history-item { grid-template-columns: minmax(0, 1fr) auto; }
+            .history-item > .candidate-name { grid-column: 1; grid-row: 2; }
+            .history-item .history-state { grid-column: 2; grid-row: 1 / span 2; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="shell topbar-inner">
+            <p class="brand-title">Подбор персонала</p>
+            <nav class="top-nav" aria-label="Основное меню">
+                <button class="text-button" type="button" data-screen="catalog">Каталог</button>
+                <button class="text-button" type="button" data-screen="workspace" id="workspace-link" hidden></button>
+                <button class="text-button" type="button" data-screen="profile" hidden>Профиль</button>
+                <button class="text-button" type="button" data-screen="sign-in">Войти</button>
+                <button class="text-button" type="button" data-screen="register">Регистрация</button>
+                <button class="text-button" type="button" data-action="sign-out" hidden>Выйти</button>
+            </nav>
+            <button class="text-button" type="button" data-action="open-demo" aria-haspopup="dialog">Режим демо</button>
+        </div>
+    </header>
+
+    <main class="shell">
+        <button class="text-button page-back" type="button" id="page-back" data-action="back-to-list" hidden></button>
+        <section class="page-heading" aria-labelledby="page-title">
+            <h1 id="page-title" tabindex="-1">Вакансии</h1>
+            <dl class="timezone" id="timezone-panel" hidden>
+                <dt>Часовой пояс</dt>
+                <dd id="timezone"></dd>
+            </dl>
+            <button class="button primary" type="button" data-action="new-vacancy" id="new-vacancy" hidden>Создать вакансию</button>
+        </section>
+
+        <div class="vacancy-tabs" id="vacancy-tabs" hidden>
+            <div class="segmented" role="group" aria-label="Раздел вакансии">
+                <button type="button" data-action="vacancy-tab" data-tab="schedule">Расписание</button>
+                <button type="button" data-action="vacancy-tab" data-tab="responses">Отклики</button>
+                <button type="button" data-action="vacancy-tab" data-tab="details">О вакансии</button>
+            </div>
+        </div>
+        <div class="workspace" id="workspace"></div>
+        <noscript><p class="empty">Для работы прототипа включите JavaScript.</p></noscript>
+        <p class="small footer">При перезагрузке страницы данные сбрасываются.</p>
+    </main>
+
+    <dialog class="card demo-dialog" id="demo-dialog" aria-labelledby="demo-title">
+        <header class="section-heading">
+            <h2 id="demo-title">Режим демо</h2>
+            <button class="text-button" type="button" data-action="close-demo" autofocus>Закрыть</button>
+        </header>
+        <p class="small" id="demo-accounts-label">Тестовые аккаунты</p>
+        <div class="demo-accounts" role="group" aria-labelledby="demo-accounts-label">
+            <button class="button outline" type="button" data-account="employer">Работодатель</button>
+            <button class="button outline" type="button" data-account="a">Кандидат A</button>
+            <button class="button outline" type="button" data-account="b">Кандидат B</button>
+            <button class="button outline" type="button" data-account="c">Кандидат C</button>
+            <button class="button outline" type="button" data-account="d">Кандидат D</button>
+        </div>
+        <details class="demo-guide">
+            <summary>Как показать конфликт</summary>
+            <ol class="guide-content">
+                <li>Откройте отклик «Системный аналитик» за кандидатов A и B. Выберите один и тот же слот.</li>
+                <li>Подтвердите запись за A, затем за B.</li>
+            </ol>
+        </details>
+        <div class="action-row">
+            <button class="text-button" type="button" data-action="reset">Сбросить демо</button>
+        </div>
+    </dialog>
+
+    <script>
+        const responseLabels = {
+            APPROVED: ['Отклик одобрен', 'green'],
+            WAITING: ['Ожидает ответа', 'amber'],
+            DECLINED: ['Отклик отклонён', 'red'],
+        };
+        const defaultDuration = 30;
+        const invalidCutoffMessage = 'Укажите целое число минут от 0 до 2 147 483 647.';
+        const invalidDurationMessage = 'Укажите целое число минут от 1 до 2 147 483 647.';
+        const timeFormat = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        const dateFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+        const dayFormat = new Intl.DateTimeFormat('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        const countFormat = new Intl.PluralRules('ru-RU');
+        const salaryFormat = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 });
+        const pageSize = 20;
+        const workspace = document.querySelector('#workspace');
+        const demo = document.querySelector('#demo-dialog');
+        const pageTitle = document.querySelector('#page-title');
+        const pageBack = document.querySelector('#page-back');
+        const topNav = document.querySelector('.top-nav');
+        const workspaceLink = document.querySelector('#workspace-link');
+        const newVacancyButton = document.querySelector('#new-vacancy');
+        const vacancyTabs = document.querySelector('#vacancy-tabs');
+        const timezonePanel = document.querySelector('#timezone-panel');
+        document.querySelector('#timezone').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+        function dayAt(offset, hours, minutes = 0) {
+            const date = new Date();
+            date.setDate(date.getDate() + offset);
+            return date.setHours(hours, minutes, 0, 0);
+        }
+
+        function localInputValue(timestamp) {
+            const date = new Date(timestamp);
+            const local = timestamp - date.getTimezoneOffset() * 60_000;
+            return new Date(local).toISOString().slice(0, 16);
+        }
+
+        function initialState() {
+            const accounts = new Map([
+                ['employer', { role: 'employer', name: 'Бюро Систем', email: 'company@example.test' }],
+                ['a', { role: 'candidate', name: 'Кандидат A', email: 'candidate-a@example.test' }],
+                ['b', { role: 'candidate', name: 'Кандидат B', email: 'candidate-b@example.test' }],
+                ['c', { role: 'candidate', name: 'Кандидат C', email: 'candidate-c@example.test' }],
+                ['d', { role: 'candidate', name: 'Кандидат D', email: 'candidate-d@example.test' }],
+            ]);
+            const vacancies = new Map([
+                [1, { id: 1, employerId: 'employer', title: 'Системный аналитик', salary: 180_000 }],
+                [2, { id: 2, employerId: 'employer', title: 'Аналитик данных', salary: 160_000 }],
+                [3, { id: 3, employerId: 'employer', title: 'Инженер по тестированию', salary: 130_000 }],
+            ]);
+            const starts = [
+                [1, dayAt(1, 10)], [1, dayAt(1, 11, 30)], [1, dayAt(2, 14)], [1, dayAt(-1, 15)],
+                [2, dayAt(1, 12)], [2, dayAt(2, 11)], [3, dayAt(3, 10)],
+            ];
+            const data = {
+                accounts, vacancies,
+                responsesByVacancy: new Map(),
+                responsesByApplicant: new Map(),
+                nextAccountId: 1,
+                nextVacancyId: 4,
+                nextResponseId: 9,
+                accountId: null,
+                screen: 'catalog',
+                catalogVacancyId: null,
+                vacancyFormId: null,
+                confirmVacancyDelete: false,
+                selectedVacancies: new Map(),
+                tabsByVacancy: new Map(),
+                directories: new Map(),
+                schedules: new Map(),
+                slots: starts.map(([vacancyId, startsAt], index) => ({
+                    id: index + 1, vacancyId, startsAt, durationMinutes: defaultDuration,
+                    bookingCutoffMinutes: 0, cancelledAt: null,
+                })),
+                bookings: [{
+                    id: 1, slotId: 4, applicantId: 'a', vacancyId: 1, durationMinutes: defaultDuration,
+                    bookedAt: dayAt(-3, 10), cancelledAt: dayAt(-2, 14), cancelledByEmployer: false,
+                }],
+                nextSlotId: starts.length + 1,
+                nextBookingId: 2,
+                choices: new Map(),
+                slotAction: null,
+                notice: null,
+            };
+            const responses = [
+                ['a', 1, 'APPROVED'], ['b', 1, 'APPROVED'], ['c', 1, 'WAITING'], ['d', 1, 'DECLINED'],
+                ['a', 2, 'APPROVED'], ['b', 2, 'WAITING'], ['a', 3, 'WAITING'], ['c', 3, 'APPROVED'],
+            ];
+            responses.forEach(([applicantId, vacancyId, status], index) =>
+                storeResponse(data, { id: index + 1, applicantId, vacancyId, status }));
+            return data;
+        }
+
+        let state = initialState();
+        let refreshTimer;
+
+        function storeResponse(data, response) {
+            if (!data.responsesByVacancy.has(response.vacancyId)) data.responsesByVacancy.set(response.vacancyId, []);
+            data.responsesByVacancy.get(response.vacancyId).push(response);
+            if (!data.responsesByApplicant.has(response.applicantId)) data.responsesByApplicant.set(response.applicantId, new Map());
+            data.responsesByApplicant.get(response.applicantId).set(response.vacancyId, response);
+        }
+
+        function currentAccount() {
+            return state.accounts.get(state.accountId);
+        }
+
+        function catalogVacancy() {
+            return state.vacancies.get(state.catalogVacancyId);
+        }
+
+        function selectedVacancy() {
+            if (state.screen !== 'workspace') return null;
+            return state.vacancies.get(state.selectedVacancies.get(state.accountId));
+        }
+
+        function ownsVacancy(vacancy) {
+            return currentAccount()?.role === 'employer' && vacancy?.employerId === state.accountId;
+        }
+
+        function responseFor(vacancyId) {
+            return state.responsesByApplicant.get(state.accountId)?.get(vacancyId);
+        }
+
+        function selectedResponse() {
+            return responseFor(selectedVacancy()?.id);
+        }
+
+        function activeVacancyTab() {
+            return state.tabsByVacancy.get(selectedVacancy()?.id) ?? 'schedule';
+        }
+
+        function currentChoice() {
+            return state.choices.get(selectedResponse()?.id);
+        }
+
+        function currentSchedule() {
+            const { id } = selectedVacancy();
+            if (!state.schedules.has(id)) {
+                state.schedules.set(id, {
+                    showPast: false,
+                    draftStart: localInputValue(dayAt(1, 16)),
+                    draftDuration: String(defaultDuration),
+                    draftCutoff: '0',
+                });
+            }
+            return state.schedules.get(id);
+        }
+
+        function ownsSelectedSlot(slot) {
+            const vacancy = selectedVacancy();
+            return ownsVacancy(vacancy) && slot?.vacancyId === vacancy.id;
+        }
+
+        function slotById(id) {
+            return state.slots.find(slot => slot.id === id);
+        }
+
+        function activeBookingForSlot(id) {
+            return state.bookings.find(booking => booking.slotId === id && booking.cancelledAt === null);
+        }
+
+        function hasBookingHistory(id) {
+            return state.bookings.some(booking => booking.slotId === id);
+        }
+
+        function activeBookingForResponse(response) {
+            return state.bookings.find(booking => booking.applicantId === response.applicantId
+                && booking.vacancyId === response.vacancyId && booking.cancelledAt === null);
+        }
+
+        function timeRange(slot, durationMinutes = slot.durationMinutes) {
+            const start = new Date(slot.startsAt);
+            const end = new Date(slot.startsAt + durationMinutes * 60_000);
+            const endLabel = end.toDateString() === start.toDateString() ? timeFormat.format(end)
+                : `${dateFormat.format(end)}, ${timeFormat.format(end)}`;
+            return `<time datetime="${start.toISOString()}">${timeFormat.format(start)}</time>–<time datetime="${end.toISOString()}">${endLabel}</time>`;
+        }
+
+        function bookingClosesAt(slot) {
+            return slot.startsAt - slot.bookingCutoffMinutes * 60_000;
+        }
+
+        function timestampLabel(timestamp) {
+            return `<time datetime="${new Date(timestamp).toISOString()}">${dateFormat.format(timestamp)}, ${timeFormat.format(timestamp)}</time>`;
+        }
+
+        function badge(label, color = '') {
+            return `<span class="pill ${color}">${label}</span>`;
+        }
+
+        function notice(panel) {
+            if (state.notice?.panel !== panel) return '';
+            return `<p class="notice ${state.notice.tone}" id="notice" tabindex="-1">${state.notice.message}</p>`;
+        }
+
+        function outcome(panel, tone, message, field = '') {
+            state.notice = { panel, tone, message, field };
+            render('notice');
+        }
+
+        function itemCount(count, forms) {
+            const form = countFormat.select(count);
+            return `${count} ${forms[form === 'one' ? 0 : form === 'few' ? 1 : 2]}`;
+        }
+
+        function escapeHtml(value) {
+            const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+            return String(value ?? '').replace(/[&<>"]/g, character => entities[character]);
+        }
+
+        function directoryConfig() {
+            if (state.screen === 'catalog') {
+                return {
+                    key: 'catalog', kind: 'catalog', title: 'Каталог вакансий',
+                    rows: Array.from(state.vacancies.values()),
+                    searchLabel: 'Название или номер вакансии', empty: 'Вакансий пока нет.',
+                };
+            }
+            const vacancy = selectedVacancy();
+            if (vacancy) {
+                return {
+                    key: `responses-${vacancy.id}`, kind: 'responses', title: 'Отклики на вакансию',
+                    rows: state.responsesByVacancy.get(vacancy.id) ?? [],
+                    searchLabel: 'Имя кандидата', empty: 'Откликов пока нет.',
+                };
+            }
+            if (currentAccount().role === 'employer') {
+                return {
+                    key: state.accountId, kind: 'vacancies', title: 'Мои вакансии',
+                    rows: Array.from(state.vacancies.values()).filter(ownsVacancy),
+                    searchLabel: 'Название или номер вакансии', empty: 'Вакансий пока нет.',
+                };
+            }
+            return {
+                key: state.accountId, kind: 'applications', title: 'Мои отклики',
+                rows: Array.from(state.responsesByApplicant.get(state.accountId)?.values() ?? []),
+                searchLabel: 'Название или номер вакансии', empty: 'У вас пока нет откликов.',
+            };
+        }
+
+        function directoryState(key) {
+            if (!state.directories.has(key)) state.directories.set(key, { query: '', status: '', page: 0 });
+            return state.directories.get(key);
+        }
+
+        function directoryVacancy(row, kind) {
+            return kind === 'applications' ? state.vacancies.get(row.vacancyId) : row;
+        }
+
+        function responseRow(response) {
+            const candidate = state.accounts.get(response.applicantId);
+            const name = escapeHtml(candidate.name);
+            const actions = [
+                ['APPROVED', 'Одобрить', 'outline'], ['DECLINED', 'Отклонить', 'danger'],
+            ].filter(([status]) => response.status !== status).map(([status, label, style]) =>
+                `<button class="button ${style}" type="button" data-action="decide-response" data-id="${response.id}"
+                    data-status="${status}" aria-label="${label} отклик кандидата ${name}">${label}</button>`).join('');
+            return `<li><div class="directory-row response-row">
+                <div>
+                    <span class="directory-row-title">${name}</span>
+                    ${candidate.resume ? `<details><summary>Резюме</summary><p class="resume-text">${escapeHtml(candidate.resume)}</p></details>` : ''}
+                </div>
+                <div>
+                    ${badge(...responseLabels[response.status])}
+                    <div class="action-row">${actions}</div>
+                </div>
+            </div></li>`;
+        }
+
+        function directoryRow(row, kind) {
+            if (kind === 'responses') return responseRow(row);
+            const vacancy = directoryVacancy(row, kind);
+            let details;
+            if (kind === 'applications') {
+                details = badge(...responseLabels[row.status]);
+            } else if (kind === 'catalog') {
+                details = `<span class="small">${salaryFormat.format(vacancy.salary)}</span>`;
+            } else {
+                const count = state.responsesByVacancy.get(vacancy.id)?.length ?? 0;
+                details = `<span class="small">${itemCount(count, ['отклик', 'отклика', 'откликов'])}</span>`;
+            }
+            const company = kind === 'catalog' ? `${escapeHtml(state.accounts.get(vacancy.employerId).name)} · ` : '';
+            return `<li><button class="directory-row${kind === 'applications' ? ' application' : ''}" type="button" id="open-vacancy-${vacancy.id}"
+                    data-action="open-vacancy" data-id="${vacancy.id}">
+                <span>
+                    <span class="directory-row-title">${escapeHtml(vacancy.title)}</span>
+                    <span class="small">${company}№${vacancy.id}</span>
+                </span>
+                <span class="directory-row-end">${details}<span class="directory-arrow" aria-hidden="true">›</span></span>
+            </button></li>`;
+        }
+
+        function directoryView(config) {
+            const statusOptions = Object.entries(responseLabels).map(([status, [label]]) =>
+                `<option value="${status}">${label}</option>`).join('');
+            const filterable = config.kind === 'responses' || config.kind === 'applications';
+            const statusFilter = !filterable ? '' : `<div class="directory-status">
+                <label class="field-label" for="directory-status">Статус отклика</label>
+                <select id="directory-status"><option value="">Все статусы</option>${statusOptions}</select>
+            </div>`;
+            return `<section class="card wide" aria-label="${config.title}">
+                ${notice('directory')}
+                <div class="directory-tools">
+                    <div class="directory-search">
+                        <label class="field-label" for="directory-query">${config.searchLabel}</label>
+                        <input type="search" id="directory-query" autocomplete="off">
+                    </div>
+                    ${statusFilter}
+                </div>
+                <div class="directory-results">
+                    <p class="small directory-summary" id="directory-summary" role="status"></p>
+                    <div id="directory-results" tabindex="-1"></div>
+                </div>
+            </section>`;
+        }
+
+        function matchesDirectory(row, kind, query) {
+            if (kind === 'responses') return state.accounts.get(row.applicantId).name.toLowerCase().includes(query);
+            const vacancy = directoryVacancy(row, kind);
+            return vacancy.title.toLowerCase().includes(query) || String(vacancy.id) === query.replace(/^№\s*/, '');
+        }
+
+        function renderDirectoryResults(config) {
+            const filters = directoryState(config.key);
+            const query = filters.query.trim().toLowerCase();
+            const rows = config.rows.filter(row => (!filters.status || row.status === filters.status)
+                && matchesDirectory(row, config.kind, query));
+            const pageCount = Math.ceil(rows.length / pageSize);
+            filters.page = Math.min(filters.page, Math.max(0, pageCount - 1));
+            const start = filters.page * pageSize;
+            const end = Math.min(start + pageSize, rows.length);
+            const summary = document.querySelector('#directory-summary');
+            const results = document.querySelector('#directory-results');
+            if (!rows.length) {
+                summary.textContent = '';
+                results.innerHTML = `<p class="empty" role="status">${config.rows.length
+                    ? 'По заданным условиям ничего не найдено.' : config.empty}</p>`;
+                return;
+            }
+            const pagination = pageCount > 1 ? `<nav class="pagination" aria-label="Страницы списка">
+                <button class="button outline" type="button" data-action="directory-page" data-id="-1"${filters.page === 0 ? ' disabled' : ''}>Назад</button>
+                <button class="button outline" type="button" data-action="directory-page" data-id="1"${filters.page + 1 === pageCount ? ' disabled' : ''}>Далее</button>
+            </nav>` : '';
+            summary.textContent = '';
+            if (pageCount > 1) {
+                summary.textContent = `Показано ${start + 1}–${end} из ${rows.length}`;
+            } else if (query || filters.status) {
+                summary.textContent = `Найдено ${rows.length}`;
+            }
+            results.innerHTML = `<ul class="directory-list">${rows.slice(start, end)
+                .map(row => directoryRow(row, config.kind)).join('')}</ul>${pagination}`;
+        }
+
+        function slotRow(slot, isEmployer, now) {
+            const booking = activeBookingForSlot(slot.id);
+            const cutoff = bookingClosesAt(slot);
+            const deadline = slot.bookingCutoffMinutes > 0 && slot.cancelledAt === null
+                ? `<p class="small">Запись до ${timestampLabel(cutoff)}</p>` : '';
+            const time = `<div><span class="slot-time">${timeRange(slot)}</span>${deadline}</div>`;
+            if (isEmployer) {
+                const status = slot.cancelledAt !== null ? badge('Отменён', 'red')
+                    : slot.startsAt <= now ? badge('Прошёл')
+                    : booking ? badge('Занят', 'purple')
+                    : cutoff <= now ? badge('Запись закрыта', 'amber') : badge('Свободен', 'green');
+                const applicant = booking ? `<span class="small">${escapeHtml(state.accounts.get(booking.applicantId).name)}</span>` : '';
+                const slotLabel = `${dateFormat.format(slot.startsAt)}, ${timeFormat.format(slot.startsAt)}`;
+                const editCutoff = slot.startsAt > now && slot.cancelledAt === null
+                    ? `<button class="text-button" type="button" id="edit-cutoff-${slot.id}"
+                        data-action="edit-cutoff" data-id="${slot.id}"
+                        aria-label="Изменить срок записи на ${slotLabel}">Изменить срок</button>` : '';
+                const hasHistory = hasBookingHistory(slot.id);
+                const editDuration = canEditDuration(slot, booking, now)
+                    ? `<button class="text-button" type="button" id="edit-duration-${slot.id}"
+                        data-action="edit-duration" data-id="${slot.id}"
+                        aria-label="Изменить длительность слота на ${slotLabel}">Изменить длительность</button>` : '';
+                const cancelInterview = booking && slot.startsAt > now
+                    ? `<button class="text-button delete-slot" type="button" id="cancel-interview-${slot.id}"
+                        data-action="cancel-interview" data-id="${slot.id}"
+                        aria-label="Отменить собеседование на ${slotLabel}">Отменить собеседование</button>` : '';
+                const actions = !hasHistory
+                    ? `<span class="slot-actions">
+                        <button class="text-button" type="button" id="reschedule-${slot.id}"
+                            data-action="reschedule" data-id="${slot.id}"
+                            aria-label="Перенести слот на ${slotLabel}">Перенести</button>
+                        <button class="text-button delete-slot" type="button" id="delete-slot-${slot.id}"
+                            data-action="delete-slot" data-id="${slot.id}"
+                            aria-label="Удалить слот на ${slotLabel}">Удалить</button>
+                    </span>` : '';
+                return `<li class="slot">${time}<span class="slot-state">${status}${applicant}${actions}${editDuration}${editCutoff}${cancelInterview}</span></li>`;
+            }
+
+            const choice = currentChoice();
+            const selected = choice?.id === slot.id && sameTime(choice, slot);
+            const choiceLabel = selected ? 'Выбрано' : 'Выбрать';
+            return `<li class="slot${selected ? ' selected' : ''}">
+                ${time}
+                <button class="button outline choose" type="button" id="choose-${slot.id}" data-action="choose" data-id="${slot.id}"
+                    aria-pressed="${selected}" aria-label="${choiceLabel} ${dateFormat.format(slot.startsAt)}, ${timeFormat.format(slot.startsAt)}">${choiceLabel}</button>
+            </li>`;
+        }
+
+        function slotList(slots, isEmployer, now) {
+            const groups = new Map();
+            for (const slot of slots) {
+                const day = new Date(slot.startsAt).toDateString();
+                if (!groups.has(day)) groups.set(day, []);
+                groups.get(day).push(slot);
+            }
+            return Array.from(groups.values(), daySlots => `<div class="day">
+                <h3 class="day-heading">${dayFormat.format(daySlots[0].startsAt)}</h3>
+                <ul class="slot-list">${daySlots.map(slot => slotRow(slot, isEmployer, now)).join('')}</ul>
+            </div>`).join('');
+        }
+
+        function history(vacancyId, isEmployer, now) {
+            const bookings = state.bookings.filter(booking => booking.vacancyId === vacancyId
+                && (isEmployer || booking.applicantId === state.accountId));
+            bookings.sort((left, right) => slotById(right.slotId).startsAt - slotById(left.slotId).startsAt || right.id - left.id);
+            const rows = bookings.map(booking => {
+                const slot = slotById(booking.slotId);
+                const cancelled = booking.cancelledAt !== null;
+                const activeLabel = slot.startsAt > now ? badge('Подтверждена', 'purple') : badge('Прошедшая');
+                const cancelledLabel = booking.cancelledByEmployer ? 'Отменена работодателем' : 'Отменена';
+                return `<li class="history-item${isEmployer ? '' : ' personal'}">
+                    <div><p class="slot-time">${timeRange(slot, booking.durationMinutes)}</p><p class="small">${dateFormat.format(slot.startsAt)}</p></div>
+                    ${isEmployer ? `<p class="small candidate-name">${escapeHtml(state.accounts.get(booking.applicantId).name)}</p>` : ''}
+                    <div class="history-state">
+                        ${cancelled ? badge(cancelledLabel, 'red') : activeLabel}
+                        ${cancelled ? `<p class="small">${timestampLabel(booking.cancelledAt)}</p>` : ''}
+                    </div>
+                </li>`;
+            });
+            return `<section class="card wide" aria-labelledby="history-title">
+                <header class="section-heading"><h2 id="history-title">${isEmployer ? 'История записей' : 'Моя история записей'}</h2></header>
+                ${rows.length ? `<ul class="history-list">${rows.join('')}</ul>` : '<p class="empty">Записей пока нет.</p>'}
+            </section>`;
+        }
+
+        function employerView(vacancy, now) {
+            const { showPast } = currentSchedule();
+            const slots = state.slots.filter(slot => slot.vacancyId === vacancy.id && (slot.startsAt <= now) === showPast);
+            slots.sort((left, right) => showPast ? right.startsAt - left.startsAt : left.startsAt - right.startsAt);
+            const pastLabel = showPast ? 'Прошедших слотов пока нет.' : 'Будущих слотов пока нет.';
+            const action = state.slotAction;
+            return `<section class="card" aria-labelledby="schedule-title">
+                <header class="section-heading"><h2 id="schedule-title">Расписание</h2>${badge(itemCount(slots.length, ['слот', 'слота', 'слотов']))}</header>
+                <div class="segmented" role="group" aria-label="Период расписания">
+                    <button type="button" id="future-tab" data-action="future" aria-pressed="${!showPast}">Предстоящие</button>
+                    <button type="button" id="past-tab" data-action="past" aria-pressed="${showPast}">Прошедшие</button>
+                </div>
+                ${notice('schedule')}
+                ${slots.length ? slotList(slots, true, now) : `<p class="empty">${pastLabel}</p>`}
+            </section>
+            ${action ? slotActionView(slotById(action.slotId), action) : publishView()}
+            ${history(vacancy.id, true, now)}`;
+        }
+
+        function cutoffInput(id, invalid) {
+            return `<label class="field-label" for="${id}">За сколько минут до начала закрыть запись</label>
+                <input type="number" id="${id}" name="cutoff" min="0" max="2147483647" step="1" required
+                    aria-describedby="${id}-help${invalid ? ' notice' : ''}"${invalid ? ' aria-invalid="true"' : ''}>
+                <p class="small field-help" id="${id}-help">0 — запись открыта до начала слота.</p>`;
+        }
+
+        function startInput(id, invalid) {
+            return `<label class="field-label" for="${id}">Дата и время начала</label>
+                <input type="datetime-local" id="${id}" name="start" required${invalid
+                    ? ' aria-invalid="true" aria-describedby="notice"' : ''}>`;
+        }
+
+        function durationInput(id, invalid) {
+            return `<label class="field-label" for="${id}">Длительность, мин</label>
+                <input type="number" id="${id}" name="duration" min="1" max="2147483647" step="1" required${invalid
+                    ? ' aria-invalid="true" aria-describedby="notice"' : ''}>`;
+        }
+
+        function publishView() {
+            const invalidField = state.notice?.panel === 'publish' ? state.notice.field : '';
+            return `<section class="card" aria-labelledby="publish-title">
+                <header class="section-heading"><h2 id="publish-title">Опубликовать слот</h2></header>
+                ${notice('publish')}
+                <form id="publish-form" novalidate>
+                    ${startInput('slot-start', invalidField === 'start')}
+                    ${durationInput('slot-duration', invalidField === 'duration')}
+                    ${cutoffInput('slot-cutoff', invalidField === 'cutoff')}
+                    <button class="button primary full" type="submit" id="publish-button">Опубликовать</button>
+                </form>
+            </section>`;
+        }
+
+        function slotEditView(slot, field) {
+            const invalid = state.notice?.panel === 'slot-edit' && state.notice.field === field;
+            const fields = {
+                start: ['Перенести слот', startInput],
+                cutoff: ['Изменить срок записи', cutoffInput],
+                duration: ['Изменить длительность', durationInput],
+            };
+            const [title, input] = fields[field];
+            return `<section class="card" aria-labelledby="slot-edit-title">
+                <header class="section-heading"><h2 id="slot-edit-title">${title}</h2></header>
+                <p class="small edit-slot-time">${timestampLabel(slot.startsAt)}</p>
+                ${notice('slot-edit')}
+                <form id="slot-edit-form" novalidate>
+                    ${input(`edited-${field}`, invalid)}
+                    ${field === 'cutoff' ? '<p class="small field-help">Если новый срок уже прошёл, запись закроется сразу.</p>' : ''}
+                    <div class="action-row">
+                        <button class="button primary" type="submit">Сохранить</button>
+                        <button class="text-button" type="button" data-action="cancel-slot-action">Отмена</button>
+                    </div>
+                </form>
+            </section>`;
+        }
+
+        function slotActionView(slot, action) {
+            const { kind } = action;
+            if (kind === 'start' || kind === 'cutoff' || kind === 'duration') return slotEditView(slot, kind);
+            const deleting = kind === 'delete';
+            const title = deleting ? 'Удалить слот' : 'Отменить собеседование';
+            const panel = deleting ? 'slot-delete' : 'interview-cancel';
+            const booking = deleting ? null : state.bookings.find(item => item.id === action.bookingId);
+            return `<section class="card" aria-labelledby="slot-confirmation-title">
+                <header class="section-heading"><h2 id="slot-confirmation-title">${title}?</h2></header>
+                <p class="small edit-slot-time">${timestampLabel(slot.startsAt)}</p>
+                ${booking ? `<p class="small">${escapeHtml(state.accounts.get(booking.applicantId).name)}</p>` : ''}
+                ${notice(panel)}
+                <div class="action-row">
+                    <button class="button danger" type="button"
+                        data-action="${deleting ? 'confirm-delete-slot' : 'confirm-cancel-interview'}">${title}</button>
+                    <button class="text-button" type="button" id="keep-slot" data-action="cancel-slot-action">Отмена</button>
+                </div>
+            </section>`;
+        }
+
+        function selection() {
+            const choice = currentChoice();
+            if (!choice) return '';
+            return `<div class="selection">
+                <h3>Выбранное время</h3>
+                <p>${dateFormat.format(choice.startsAt)} · <strong>${timeRange(choice)}</strong></p>
+                <div class="action-row">
+                    <button class="button primary" type="button" id="confirm-choice" data-action="book">Подтвердить запись</button>
+                    <button class="text-button" type="button" id="clear-choice" data-action="clear">Сбросить выбор</button>
+                </div>
+            </div>`;
+        }
+
+        function currentBooking(response, now) {
+            const booking = activeBookingForResponse(response);
+            if (!booking) return '<p class="empty">У вас пока нет текущей записи.</p>';
+            const slot = slotById(booking.slotId);
+            const future = slot.startsAt > now;
+            return `<div class="booking-card">
+                ${future ? badge('Подтверждена', 'purple') : badge('Прошедшая')}
+                <h3>${timeRange(slot, booking.durationMinutes)}</h3>
+                <p class="small">${dateFormat.format(slot.startsAt)}</p>
+                ${future ? `<button class="button danger" type="button" id="cancel-booking" data-action="cancel" data-id="${booking.id}">Отменить запись</button>`
+                    : '<p class="empty">Отмена доступна только до начала собеседования.</p>'}
+            </div>`;
+        }
+
+        function slotUnavailableReason(slot, now) {
+            if (slot.cancelledAt !== null) return 'Собеседование на это время отменено. Выберите другой слот.';
+            if (slot.startsAt <= now) return 'Это время уже наступило. Выберите другой слот.';
+            if (bookingClosesAt(slot) <= now) return 'Запись на это время закрыта. Выберите другой слот.';
+            if (activeBookingForSlot(slot.id)) return 'Это время уже занято. Выберите другой слот.';
+            const endsAt = slot.startsAt + slot.durationMinutes * 60_000;
+            const overlaps = state.bookings.some(booking => {
+                if (booking.applicantId !== state.accountId || booking.cancelledAt !== null) return false;
+                const start = slotById(booking.slotId).startsAt;
+                return start < endsAt && slot.startsAt < start + booking.durationMinutes * 60_000;
+            });
+            if (overlaps) return 'На это время у вас есть другое собеседование. Выберите другой слот.';
+            return null;
+        }
+
+        function candidateView(response, now) {
+            const approved = response.status === 'APPROVED';
+            const slots = approved ? state.slots.filter(slot => slot.vacancyId === response.vacancyId
+                && !slotUnavailableReason(slot, now)) : [];
+            slots.sort((left, right) => left.startsAt - right.startsAt);
+            const denied = '<p class="empty"><strong>Запись недоступна</strong>Свободные слоты открываются после одобрения отклика.</p>';
+            const available = slots.length ? slotList(slots, false, now) : '<p class="empty">Свободных слотов пока нет.</p>';
+            return `<section class="card" aria-labelledby="slots-title">
+                <header class="section-heading"><h2 id="slots-title" tabindex="-1">Свободные слоты</h2>${badge(...responseLabels[response.status])}</header>
+                ${notice('application')}
+                ${notice('slots')}
+                ${approved ? selection() + available : denied}
+                <div class="action-row">
+                    <button class="text-button" type="button" data-action="send-response">Откликнуться снова</button>
+                </div>
+            </section>
+            <section class="card" aria-labelledby="current-title">
+                <header class="section-heading"><h2 id="current-title">Текущая запись</h2></header>
+                ${notice('current')}
+                ${currentBooking(response, now)}
+            </section>
+            ${history(response.vacancyId, false, now)}`;
+        }
+
+        function vacancyDetails(vacancy, owner = false) {
+            const company = state.accounts.get(vacancy.employerId).name;
+            const details = [
+                ['Работодатель', company], ['Зарплата', salaryFormat.format(vacancy.salary)],
+                ['Требования', vacancy.requirements], ['Дополнительная информация', vacancy.additionalInfo],
+            ].filter(([, value]) => value).map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('');
+            let actions = '';
+            if (owner && state.confirmVacancyDelete) {
+                actions = `<p class="small field-help">Будут удалены отклики и слоты вакансии.</p>
+                    <div class="action-row">
+                        <button class="button danger" type="button" data-action="confirm-delete-vacancy">Подтвердить удаление</button>
+                        <button class="text-button" type="button" data-action="cancel-delete-vacancy" id="keep-vacancy">Отмена</button>
+                    </div>`;
+            } else if (owner) {
+                actions = `<div class="action-row">
+                    <button class="button outline" type="button" data-action="edit-vacancy">Редактировать</button>
+                    <button class="button danger" type="button" data-action="delete-vacancy" id="delete-vacancy">Удалить вакансию</button>
+                </div>`;
+            } else if (currentAccount()?.role === 'candidate') {
+                const response = responseFor(vacancy.id);
+                actions = `<div class="action-row">
+                    ${response ? `<button class="button outline" type="button" data-action="view-application">Мой отклик</button>
+                        ${badge(...responseLabels[response.status])}`
+                        : '<button class="button primary" type="button" data-action="send-response">Откликнуться</button>'}
+                </div>`;
+            } else if (!currentAccount()) {
+                actions = `<div class="action-row">
+                    <button class="button primary" type="button" data-screen="sign-in">Войти, чтобы откликнуться</button>
+                </div>`;
+            }
+            return `<section class="card form-card" aria-label="Сведения о вакансии">
+                ${notice('vacancy')}
+                ${notice('application')}
+                <dl class="details-list">${details}</dl>
+                ${actions}
+            </section>`;
+        }
+
+        function accountView(register) {
+            return `<section class="card form-card" aria-labelledby="page-title">
+                ${notice('auth')}
+                <form class="edit-form" id="account-form">
+                    <p class="notice error" data-form-error role="alert" tabindex="-1" hidden></p>
+                    ${register ? `<div>
+                        <label class="field-label" for="account-role">Роль</label>
+                        <select id="account-role" name="role">
+                            <option value="candidate">Кандидат</option>
+                            <option value="employer">Работодатель</option>
+                        </select>
+                    </div>` : ''}
+                    <div>
+                        <label class="field-label" for="account-email">Почта</label>
+                        <input id="account-email" name="email" type="email" autocomplete="username" maxlength="255" required>
+                    </div>
+                    <div>
+                        <label class="field-label" for="account-password">Пароль</label>
+                        <input id="account-password" name="password" type="password"
+                            autocomplete="${register ? 'new-password' : 'current-password'}" required>
+                    </div>
+                    ${register ? '<p class="small">Используйте вымышленные данные.</p>' : ''}
+                    <div class="action-row">
+                        <button class="button primary" type="submit">${register ? 'Зарегистрироваться' : 'Войти'}</button>
+                        <button class="text-button" type="button" data-screen="${register ? 'sign-in' : 'register'}">
+                            ${register ? 'Есть аккаунт' : 'Создать аккаунт'}
+                        </button>
+                    </div>
+                </form>
+            </section>`;
+        }
+
+        function profileView(account) {
+            const candidate = account.role === 'candidate';
+            return `<section class="card form-card" aria-labelledby="page-title">
+                ${notice('profile')}
+                <form class="edit-form" id="profile-form">
+                    <p class="notice error" data-form-error role="alert" tabindex="-1" hidden></p>
+                    <div>
+                        <label class="field-label" for="profile-email">Почта</label>
+                        <input id="profile-email" type="email" value="${escapeHtml(account.email)}" readonly>
+                    </div>
+                    <div>
+                        <label class="field-label" for="profile-name">${candidate ? 'Имя' : 'Название компании'}</label>
+                        <input id="profile-name" type="text" name="name" value="${escapeHtml(account.name)}" maxlength="255" required>
+                    </div>
+                    <div>
+                        <label class="field-label" for="profile-info">${candidate ? 'О себе' : 'О компании'}</label>
+                        <textarea id="profile-info" name="additionalInfo" rows="3" maxlength="255">\n${escapeHtml(account.additionalInfo)}</textarea>
+                    </div>
+                    ${candidate ? `<div>
+                        <label class="field-label" for="profile-resume">Резюме</label>
+                        <textarea id="profile-resume" name="resume" rows="5">\n${escapeHtml(account.resume)}</textarea>
+                    </div>` : ''}
+                    <div class="action-row"><button class="button primary" type="submit">Сохранить</button></div>
+                </form>
+            </section>`;
+        }
+
+        function vacancyForm(vacancy) {
+            return `<section class="card form-card" aria-labelledby="page-title">
+                <form class="edit-form" id="vacancy-form">
+                    <p class="notice error" data-form-error role="alert" tabindex="-1" hidden></p>
+                    <div>
+                        <label class="field-label" for="vacancy-name">Название</label>
+                        <input id="vacancy-name" name="title" type="text" value="${escapeHtml(vacancy?.title)}" maxlength="255" required>
+                    </div>
+                    <div>
+                        <label class="field-label" for="vacancy-salary">Зарплата, ₽</label>
+                        <input id="vacancy-salary" name="salary" type="number" min="0" max="2147483647" step="1"
+                            value="${escapeHtml(vacancy?.salary)}" required>
+                    </div>
+                    <div>
+                        <label class="field-label" for="vacancy-requirements">Требования</label>
+                        <textarea id="vacancy-requirements" name="requirements" rows="3" maxlength="255">\n${escapeHtml(vacancy?.requirements)}</textarea>
+                    </div>
+                    <div>
+                        <label class="field-label" for="vacancy-info">Дополнительная информация</label>
+                        <textarea id="vacancy-info" name="additionalInfo" rows="3" maxlength="255">\n${escapeHtml(vacancy?.additionalInfo)}</textarea>
+                    </div>
+                    <div class="action-row">
+                        <button class="button primary" type="submit">${vacancy ? 'Сохранить' : 'Опубликовать вакансию'}</button>
+                        <button class="text-button" type="button" data-action="cancel-vacancy-form">Отмена</button>
+                    </div>
+                </form>
+            </section>`;
+        }
+
+        function renderNavigation(account, listTitle) {
+            workspaceLink.textContent = listTitle;
+            for (const button of topNav.querySelectorAll('[data-screen]')) {
+                const screen = button.dataset.screen;
+                if (screen !== 'catalog') {
+                    button.hidden = screen === 'sign-in' || screen === 'register' ? Boolean(account) : !account;
+                }
+                const current = screen === state.screen || (screen === 'workspace' && state.screen === 'vacancy-form');
+                if (current) button.setAttribute('aria-current', 'page');
+                else button.removeAttribute('aria-current');
+            }
+            topNav.querySelector('[data-action="sign-out"]').hidden = !account;
+        }
+
+        function render(focus = workspace.contains(document.activeElement) ? document.activeElement.id : '') {
+            const now = Date.now();
+            const vacancy = selectedVacancy();
+            const account = currentAccount();
+            const employer = account?.role === 'employer';
+            const vacancyTab = activeVacancyTab();
+            const employerSchedule = ownsVacancy(vacancy) && vacancyTab === 'schedule';
+            const response = selectedResponse();
+            const catalogItem = state.screen === 'catalog' ? catalogVacancy() : null;
+            const editVacancy = state.vacancies.get(state.vacancyFormId);
+            const listTitle = employer ? 'Мои вакансии' : 'Мои отклики';
+            const titles = {
+                catalog: 'Каталог вакансий', workspace: listTitle, profile: 'Профиль',
+                'sign-in': 'Вход', register: 'Регистрация',
+                'vacancy-form': editVacancy ? 'Редактирование вакансии' : 'Новая вакансия',
+            };
+            pageTitle.textContent = (vacancy ?? catalogItem)?.title ?? titles[state.screen];
+            pageBack.hidden = !vacancy && !catalogItem;
+            pageBack.textContent = catalogItem ? '← Каталог' : `← ${listTitle}`;
+            timezonePanel.hidden = !employerSchedule && response?.status !== 'APPROVED';
+            newVacancyButton.hidden = !employer || state.screen !== 'workspace' || Boolean(vacancy);
+            renderNavigation(account, listTitle);
+            vacancyTabs.hidden = !vacancy || !employer;
+            for (const tab of vacancyTabs.querySelectorAll('[data-tab]')) {
+                tab.setAttribute('aria-pressed', String(tab.dataset.tab === vacancyTab));
+            }
+            for (const button of demo.querySelectorAll('[data-account]')) {
+                button.setAttribute('aria-pressed', String(button.dataset.account === state.accountId));
+            }
+
+            clearTimeout(refreshTimer);
+            if (state.screen === 'sign-in' || state.screen === 'register') {
+                workspace.innerHTML = accountView(state.screen === 'register');
+            } else if (state.screen === 'profile') {
+                workspace.innerHTML = profileView(account);
+            } else if (state.screen === 'vacancy-form') {
+                workspace.innerHTML = vacancyForm(editVacancy);
+            } else if (catalogItem) {
+                workspace.innerHTML = vacancyDetails(catalogItem);
+            } else if (ownsVacancy(vacancy) && vacancyTab === 'details') {
+                workspace.innerHTML = vacancyDetails(vacancy, true);
+            } else if (employerSchedule) {
+                workspace.innerHTML = employerView(vacancy, now);
+                if (!state.slotAction) {
+                    const schedule = currentSchedule();
+                    document.querySelector('#slot-start').value = schedule.draftStart;
+                    document.querySelector('#slot-duration').value = schedule.draftDuration;
+                    document.querySelector('#slot-cutoff').value = schedule.draftCutoff;
+                } else {
+                    const input = document.querySelector('#slot-edit-form input');
+                    if (input) input.value = state.slotAction.inputValue;
+                }
+            } else if (response) {
+                workspace.innerHTML = candidateView(response, now);
+            } else {
+                const config = directoryConfig();
+                const filters = directoryState(config.key);
+                workspace.innerHTML = directoryView(config);
+                document.querySelector('#directory-query').value = filters.query;
+                const status = document.querySelector('#directory-status');
+                if (status) status.value = filters.status;
+                renderDirectoryResults(config);
+            }
+            if (focus) (document.getElementById(focus) ?? pageTitle).focus();
+
+            if (!employerSchedule && !response) return;
+            let nextChange = Infinity;
+            for (const slot of state.slots) {
+                if (slot.vacancyId !== vacancy.id) continue;
+                const cutoff = bookingClosesAt(slot);
+                if (cutoff > now) nextChange = Math.min(nextChange, cutoff);
+                if (slot.startsAt > now) nextChange = Math.min(nextChange, slot.startsAt);
+            }
+            if (Number.isFinite(nextChange)) {
+                refreshTimer = setTimeout(render, Math.min(nextChange - now, 2_147_483_647));
+            }
+        }
+
+        function sameTime(choice, slot) {
+            return choice.startsAt === slot.startsAt && choice.durationMinutes === slot.durationMinutes;
+        }
+
+        function pickSlot(id) {
+            const response = selectedResponse();
+            const slot = slotById(id);
+            if (response?.status !== 'APPROVED' || slot?.vacancyId !== response.vacancyId
+                || slotUnavailableReason(slot, Date.now())) return;
+            state.choices.set(response.id, { id, startsAt: slot.startsAt, durationMinutes: slot.durationMinutes });
+            state.notice = null;
+            render('confirm-choice');
+        }
+
+        function book() {
+            const response = selectedResponse();
+            const choice = currentChoice();
+            const slot = slotById(choice?.id);
+            if (response?.status !== 'APPROVED' || !choice || (slot && slot.vacancyId !== response.vacancyId)) {
+                return outcome('slots', 'error', 'Запись доступна только по своему одобренному отклику на эту вакансию.');
+            }
+            state.choices.delete(response.id);
+            if (!slot) return outcome('slots', 'error', 'Слот удалён. Выберите другое время.');
+            if (!sameTime(choice, slot)) {
+                return outcome('slots', 'error', 'Время слота изменилось. Выберите время заново.');
+            }
+            const now = Date.now();
+            const reason = slotUnavailableReason(slot, now);
+            if (reason) return outcome('slots', 'error', reason);
+            if (activeBookingForResponse(response)) {
+                return outcome('slots', 'error', 'По этому отклику вы уже записались на собеседование. До его начала можно отменить запись и выбрать другое время.');
+            }
+            state.bookings.push({
+                id: state.nextBookingId++, slotId: slot.id, applicantId: response.applicantId,
+                vacancyId: response.vacancyId, durationMinutes: slot.durationMinutes, bookedAt: now,
+                cancelledAt: null, cancelledByEmployer: false,
+            });
+            outcome('current', 'success', 'Запись на собеседование подтверждена.');
+        }
+
+        function cancel(id) {
+            const response = selectedResponse();
+            if (!response) return;
+            const booking = state.bookings.find(item => item.id === id && item.applicantId === response.applicantId
+                && item.vacancyId === response.vacancyId);
+            const now = Date.now();
+            const slot = booking && slotById(booking.slotId);
+            if (!booking || booking.cancelledAt !== null) {
+                return outcome('current', 'error', 'Запись уже отменена или недоступна.');
+            }
+            if (slot.startsAt <= now) {
+                return outcome('current', 'error', 'Собеседование уже началось. Отмена недоступна.');
+            }
+            booking.cancelledAt = now;
+            outcome('current', 'success', bookingClosesAt(slot) > now
+                ? 'Запись отменена. Слот снова доступен для бронирования.' : 'Запись отменена.');
+        }
+
+        function canEditDuration(slot, booking, now) {
+            return !booking && slot.startsAt > now && slot.cancelledAt === null;
+        }
+
+        function startSlotAction(id, kind) {
+            const slot = slotById(id);
+            if (!ownsSelectedSlot(slot)) return;
+            if (kind === 'cutoff' && (slot.startsAt <= Date.now() || slot.cancelledAt !== null)) return;
+            if (kind === 'duration' && !canEditDuration(slot, activeBookingForSlot(id), Date.now())) return;
+            if ((kind === 'start' || kind === 'delete') && hasBookingHistory(id)) return;
+            if (kind === 'cancel-interview') {
+                const booking = activeBookingForSlot(id);
+                if (!booking || slot.startsAt <= Date.now()) return;
+                state.notice = null;
+                state.slotAction = { slotId: id, kind, bookingId: booking.id };
+                return render('keep-slot');
+            }
+            state.notice = null;
+            if (kind === 'delete') {
+                state.slotAction = { slotId: id, kind };
+                return render('keep-slot');
+            }
+            const inputValues = {
+                start: localInputValue(slot.startsAt), cutoff: String(slot.bookingCutoffMinutes),
+                duration: String(slot.durationMinutes),
+            };
+            const inputValue = inputValues[kind];
+            state.slotAction = { slotId: id, kind, inputValue };
+            render(`edited-${kind}`);
+        }
+
+        function validMinutes(field) {
+            return field.validity.valid && Number.isInteger(field.valueAsNumber);
+        }
+
+        function futureStart(value, panel) {
+            const startsAt = new Date(value).getTime();
+            if (!Number.isFinite(startsAt) || localInputValue(startsAt) !== value) {
+                outcome(panel, 'error', 'Укажите дату и время начала в часовом поясе устройства.', 'start');
+                return null;
+            }
+            if (startsAt <= Date.now()) {
+                outcome(panel, 'error', 'Время начала должно быть позже текущего.', 'start');
+                return null;
+            }
+            return startsAt;
+        }
+
+        function saveReschedule(slot, field) {
+            if (hasBookingHistory(slot.id)) {
+                return outcome('slot-edit', 'error', 'У слота есть история записей. Перенос недоступен.');
+            }
+            const startsAt = futureStart(field.value, 'slot-edit');
+            if (startsAt === null) return;
+            slot.startsAt = startsAt;
+            currentSchedule().showPast = false;
+            state.slotAction = null;
+            outcome('schedule', 'success', 'Слот перенесён.');
+        }
+
+        function saveCutoffEdit(slot, field) {
+            if (slot.cancelledAt !== null) {
+                return outcome('slot-edit', 'error', 'Собеседование отменено. Срок изменить нельзя.');
+            }
+            if (slot.startsAt <= Date.now()) {
+                return outcome('slot-edit', 'error', 'Собеседование уже началось. Срок изменить нельзя.');
+            }
+            if (!validMinutes(field)) return outcome('slot-edit', 'error', invalidCutoffMessage, 'cutoff');
+            slot.bookingCutoffMinutes = field.valueAsNumber;
+            state.slotAction = null;
+            outcome('schedule', 'success', 'Срок записи обновлён.');
+        }
+
+        function saveDurationEdit(slot, field) {
+            if (!canEditDuration(slot, activeBookingForSlot(slot.id), Date.now())) {
+                state.slotAction = null;
+                return outcome('schedule', 'error', 'Длительность можно изменить у предстоящего свободного слота.');
+            }
+            if (!validMinutes(field)) return outcome('slot-edit', 'error', invalidDurationMessage, 'duration');
+            slot.durationMinutes = field.valueAsNumber;
+            state.slotAction = null;
+            outcome('schedule', 'success', 'Длительность слота обновлена.');
+        }
+
+        function deleteSlot() {
+            if (state.slotAction?.kind !== 'delete') return;
+            const { slotId } = state.slotAction;
+            if (!ownsSelectedSlot(slotById(slotId))) return;
+            if (hasBookingHistory(slotId)) {
+                return outcome('slot-delete', 'error', 'У слота есть история записей. Удаление недоступно.');
+            }
+            state.slots = state.slots.filter(slot => slot.id !== slotId);
+            state.slotAction = null;
+            outcome('schedule', 'success', 'Слот удалён.');
+        }
+
+        function cancelInterview() {
+            if (state.slotAction?.kind !== 'cancel-interview') return;
+            const { slotId, bookingId } = state.slotAction;
+            const slot = slotById(slotId);
+            if (!ownsSelectedSlot(slot)) return;
+            const booking = activeBookingForSlot(slotId);
+            const now = Date.now();
+            if (booking?.id !== bookingId || slot.startsAt <= now) {
+                return outcome('interview-cancel', 'error', 'Запись уже отменена или собеседование началось.');
+            }
+            booking.cancelledAt = now;
+            booking.cancelledByEmployer = true;
+            slot.cancelledAt = now;
+            state.slotAction = null;
+            outcome('schedule', 'success', 'Собеседование отменено.');
+        }
+
+        function openVacancy(id) {
+            const vacancy = state.vacancies.get(id);
+            if (!vacancy) return;
+            if (state.screen === 'catalog') {
+                state.catalogVacancyId = id;
+                return render('page-title');
+            }
+            if (state.screen !== 'workspace' || (!ownsVacancy(vacancy) && !responseFor(id))) return;
+            state.selectedVacancies.set(state.accountId, id);
+            if (ownsVacancy(vacancy)) state.tabsByVacancy.delete(id);
+            render('page-title');
+        }
+
+        function navigate(screen) {
+            const account = currentAccount();
+            if ((screen === 'workspace' || screen === 'profile') && !account) return;
+            if ((screen === 'sign-in' || screen === 'register') && account) return;
+            if (screen === 'catalog') state.catalogVacancyId = null;
+            if (screen === 'workspace') state.selectedVacancies.delete(state.accountId);
+            state.screen = screen;
+            state.notice = null;
+            state.slotAction = null;
+            state.confirmVacancyDelete = false;
+            render('page-title');
+        }
+
+        function activateAccount(accountId) {
+            if (accountId !== null && !state.accounts.has(accountId)) return;
+            state.accountId = accountId;
+            state.screen = accountId ? 'workspace' : 'catalog';
+            state.catalogVacancyId = null;
+            state.slotAction = null;
+            state.confirmVacancyDelete = false;
+            state.notice = null;
+            render('page-title');
+        }
+
+        function formError(form, message) {
+            const error = form.querySelector('[data-form-error]');
+            error.textContent = message;
+            error.hidden = false;
+            error.focus();
+        }
+
+        async function passwordDigest(password, salt) {
+            const input = new TextEncoder().encode(`${salt}:${password}`);
+            const digest = await crypto.subtle.digest('SHA-256', input);
+            return Array.from(new Uint8Array(digest)).join(',');
+        }
+
+        async function submitAccount(form) {
+            const registering = state.screen === 'register';
+            if (currentAccount() || (!registering && state.screen !== 'sign-in')) return;
+            const submit = form.querySelector('[type="submit"]');
+            if (submit.disabled) return;
+            const fields = new FormData(form);
+            const email = fields.get('email').trim().toLowerCase();
+            const existing = Array.from(state.accounts).find(([, account]) => account.email === email);
+            if (registering && existing) return formError(form, 'Аккаунт с этой почтой уже есть.');
+            if (!registering && !existing?.[1].passwordHash) return formError(form, 'Неверная почта или пароль.');
+            const role = fields.get('role');
+            if (registering && role !== 'employer' && role !== 'candidate') return;
+
+            submit.disabled = true;
+            try {
+                const salt = registering ? crypto.getRandomValues(new Uint8Array(16)).join(',') : existing[1].salt;
+                const passwordHash = await passwordDigest(fields.get('password'), salt);
+                if (!form.isConnected) return;
+                if (!registering) {
+                    if (existing[1].passwordHash !== passwordHash) return formError(form, 'Неверная почта или пароль.');
+                    return activateAccount(existing[0]);
+                }
+                const name = role === 'employer' ? 'Работодатель' : 'Кандидат';
+                state.accounts.set(`account-${state.nextAccountId++}`, { role, email, name, salt, passwordHash });
+                state.screen = 'sign-in';
+                outcome('auth', 'success', 'Аккаунт создан. Войдите с указанным паролем.');
+                document.querySelector('#account-email').value = email;
+            } catch {
+                if (form.isConnected) formError(form, 'Браузер не смог проверить пароль. Откройте прототип локально.');
+            } finally {
+                submit.disabled = false;
+            }
+        }
+
+        function saveProfile(form) {
+            const account = currentAccount();
+            if (!account || state.screen !== 'profile') return;
+            const fields = new FormData(form);
+            const name = fields.get('name').trim();
+            if (!name) return formError(form, 'Заполните имя или название компании.');
+            account.name = name;
+            account.additionalInfo = fields.get('additionalInfo');
+            if (account.role === 'candidate') account.resume = fields.get('resume');
+            outcome('profile', 'success', 'Профиль сохранён.');
+        }
+
+        function showVacancyForm(vacancy) {
+            if (currentAccount()?.role !== 'employer' || (vacancy && !ownsVacancy(vacancy))) return;
+            state.vacancyFormId = vacancy?.id ?? null;
+            state.screen = 'vacancy-form';
+            state.notice = null;
+            state.slotAction = null;
+            render('vacancy-name');
+        }
+
+        function saveVacancy(form) {
+            if (state.screen !== 'vacancy-form' || currentAccount()?.role !== 'employer') return;
+            const vacancy = state.vacancies.get(state.vacancyFormId);
+            if (state.vacancyFormId !== null && !ownsVacancy(vacancy)) return;
+            const fields = new FormData(form);
+            const title = fields.get('title').trim();
+            const salary = form.elements.salary.valueAsNumber;
+            if (!title) return formError(form, 'Укажите название вакансии.');
+            if (!validMinutes(form.elements.salary)) return formError(form, 'Укажите целую неотрицательную зарплату.');
+            const details = {
+                title, salary, requirements: fields.get('requirements'), additionalInfo: fields.get('additionalInfo'),
+            };
+            const saved = vacancy ?? { id: state.nextVacancyId++, employerId: state.accountId };
+            Object.assign(saved, details);
+            state.vacancies.set(saved.id, saved);
+            state.vacancyFormId = null;
+            state.screen = 'workspace';
+            state.selectedVacancies.set(state.accountId, saved.id);
+            state.tabsByVacancy.set(saved.id, 'details');
+            outcome('vacancy', 'success', vacancy ? 'Изменения сохранены.' : 'Вакансия опубликована.');
+        }
+
+        function deleteVacancy(confirm) {
+            const vacancy = selectedVacancy();
+            if (!ownsVacancy(vacancy)) return;
+            if (state.bookings.some(booking => booking.vacancyId === vacancy.id)) {
+                state.confirmVacancyDelete = false;
+                return outcome('vacancy', 'error', 'У вакансии есть история собеседований. Удаление недоступно.');
+            }
+            if (!confirm) {
+                state.notice = null;
+                state.confirmVacancyDelete = true;
+                return render('keep-vacancy');
+            }
+            if (!state.confirmVacancyDelete) return;
+            for (const response of state.responsesByVacancy.get(vacancy.id) ?? []) {
+                state.responsesByApplicant.get(response.applicantId).delete(vacancy.id);
+                state.choices.delete(response.id);
+            }
+            for (const [accountId, vacancyId] of state.selectedVacancies) {
+                if (vacancyId === vacancy.id) state.selectedVacancies.delete(accountId);
+            }
+            state.responsesByVacancy.delete(vacancy.id);
+            state.vacancies.delete(vacancy.id);
+            state.schedules.delete(vacancy.id);
+            state.tabsByVacancy.delete(vacancy.id);
+            state.directories.delete(`responses-${vacancy.id}`);
+            state.slots = state.slots.filter(slot => slot.vacancyId !== vacancy.id);
+            if (state.catalogVacancyId === vacancy.id) state.catalogVacancyId = null;
+            state.confirmVacancyDelete = false;
+            outcome('directory', 'success', 'Вакансия удалена.');
+        }
+
+        function setResponseStatus(response, status) {
+            if (response.status === 'APPROVED' && status !== 'APPROVED' && activeBookingForResponse(response)) return false;
+            response.status = status;
+            if (status !== 'APPROVED') state.choices.delete(response.id);
+            return true;
+        }
+
+        function sendResponse() {
+            if (currentAccount()?.role !== 'candidate') return;
+            const vacancy = state.screen === 'catalog' ? catalogVacancy() : selectedVacancy();
+            if (!vacancy) return;
+            const response = responseFor(vacancy.id);
+            if (response) {
+                if (!setResponseStatus(response, 'WAITING')) {
+                    return outcome('application', 'error', 'У отклика есть неотменённая запись на собеседование.');
+                }
+            } else {
+                storeResponse(state, {
+                    id: state.nextResponseId++, applicantId: state.accountId, vacancyId: vacancy.id, status: 'WAITING',
+                });
+            }
+            state.screen = 'workspace';
+            state.selectedVacancies.set(state.accountId, vacancy.id);
+            outcome('application', 'success', 'Отклик отправлен.');
+        }
+
+        function decideResponse(id, status) {
+            const vacancy = selectedVacancy();
+            if (!ownsVacancy(vacancy) || activeVacancyTab() !== 'responses'
+                || (status !== 'APPROVED' && status !== 'DECLINED')) return;
+            const response = state.responsesByVacancy.get(vacancy.id)?.find(item => item.id === id);
+            if (!response) return;
+            if (!setResponseStatus(response, status)) {
+                return outcome('directory', 'error', 'У отклика есть неотменённая запись на собеседование.');
+            }
+            outcome('directory', 'success', `${responseLabels[status][0]}.`);
+        }
+
+        function updateDirectory(field, value) {
+            const config = directoryConfig();
+            const filters = directoryState(config.key);
+            filters[field] = value;
+            filters.page = 0;
+            renderDirectoryResults(config);
+        }
+
+        document.addEventListener('click', event => {
+            const button = event.target.closest('button');
+            if (!button) return;
+            if (button.dataset.screen) return navigate(button.dataset.screen);
+            if (button.dataset.account) {
+                demo.close();
+                return activateAccount(button.dataset.account);
+            }
+            const id = Number(button.dataset.id);
+            switch (button.dataset.action) {
+                case 'open-demo': demo.showModal(); break;
+                case 'close-demo': demo.close(); break;
+                case 'sign-out': activateAccount(null); break;
+                case 'reset':
+                    demo.close();
+                    state = initialState();
+                    outcome('directory', 'success', 'Исходные данные симуляции восстановлены.');
+                    break;
+                case 'open-vacancy':
+                    state.notice = null;
+                    openVacancy(id);
+                    break;
+                case 'back-to-list': {
+                    const catalog = state.screen === 'catalog';
+                    const vacancyId = catalog ? state.catalogVacancyId : selectedVacancy()?.id;
+                    state.notice = null;
+                    state.slotAction = null;
+                    state.confirmVacancyDelete = false;
+                    if (catalog) state.catalogVacancyId = null;
+                    else state.selectedVacancies.delete(state.accountId);
+                    render(`open-vacancy-${vacancyId}`);
+                    break;
+                }
+                case 'vacancy-tab': {
+                    const vacancy = selectedVacancy();
+                    if (!ownsVacancy(vacancy) || activeVacancyTab() === button.dataset.tab) break;
+                    state.tabsByVacancy.set(vacancy.id, button.dataset.tab);
+                    state.slotAction = null;
+                    state.confirmVacancyDelete = false;
+                    state.notice = null;
+                    render();
+                    break;
+                }
+                case 'new-vacancy': showVacancyForm(); break;
+                case 'edit-vacancy': {
+                    const vacancy = selectedVacancy();
+                    if (vacancy) showVacancyForm(vacancy);
+                    break;
+                }
+                case 'cancel-vacancy-form':
+                    state.screen = 'workspace';
+                    state.vacancyFormId = null;
+                    render('page-title');
+                    break;
+                case 'delete-vacancy': deleteVacancy(false); break;
+                case 'confirm-delete-vacancy': deleteVacancy(true); break;
+                case 'cancel-delete-vacancy':
+                    state.confirmVacancyDelete = false;
+                    render('delete-vacancy');
+                    break;
+                case 'view-application': {
+                    const vacancyId = state.catalogVacancyId;
+                    if (!responseFor(vacancyId)) break;
+                    state.screen = 'workspace';
+                    openVacancy(vacancyId);
+                    break;
+                }
+                case 'send-response': sendResponse(); break;
+                case 'decide-response': decideResponse(id, button.dataset.status); break;
+                case 'directory-page': {
+                    const config = directoryConfig();
+                    directoryState(config.key).page += id;
+                    renderDirectoryResults(config);
+                    document.querySelector('#directory-results').focus();
+                    break;
+                }
+                case 'future':
+                case 'past':
+                    currentSchedule().showPast = button.dataset.action === 'past';
+                    state.slotAction = null;
+                    render(button.id);
+                    break;
+                case 'edit-cutoff': startSlotAction(id, 'cutoff'); break;
+                case 'edit-duration': startSlotAction(id, 'duration'); break;
+                case 'reschedule': startSlotAction(id, 'start'); break;
+                case 'delete-slot': startSlotAction(id, 'delete'); break;
+                case 'confirm-delete-slot': deleteSlot(); break;
+                case 'cancel-interview': startSlotAction(id, 'cancel-interview'); break;
+                case 'confirm-cancel-interview': cancelInterview(); break;
+                case 'cancel-slot-action': {
+                    const { slotId, kind } = state.slotAction;
+                    state.slotAction = null;
+                    state.notice = null;
+                    const slot = slotById(slotId);
+                    const past = slot.startsAt <= Date.now();
+                    const actions = {
+                        start: 'reschedule', cutoff: 'edit-cutoff', duration: 'edit-duration',
+                        delete: 'delete-slot', 'cancel-interview': 'cancel-interview',
+                    };
+                    const { showPast } = currentSchedule();
+                    const fallback = showPast ? 'past-tab' : 'future-tab';
+                    render(past === showPast ? `${actions[kind]}-${slotId}` : fallback);
+                    break;
+                }
+                case 'choose': pickSlot(id); break;
+                case 'clear': {
+                    const selectedId = currentChoice()?.id;
+                    const slot = slotById(selectedId);
+                    state.choices.delete(selectedResponse()?.id);
+                    state.notice = null;
+                    render(!slot || slotUnavailableReason(slot, Date.now())
+                        ? 'slots-title' : `choose-${selectedId}`);
+                    break;
+                }
+                case 'book': book(); break;
+                case 'cancel': cancel(id); break;
+            }
+        });
+
+        workspace.addEventListener('input', event => {
+            if (event.target.id === 'directory-query') updateDirectory('query', event.target.value);
+            if (event.target.id === 'slot-start') currentSchedule().draftStart = event.target.value;
+            if (event.target.id === 'slot-duration') currentSchedule().draftDuration = event.target.value;
+            if (event.target.id === 'slot-cutoff') currentSchedule().draftCutoff = event.target.value;
+            if (event.target.form?.id === 'slot-edit-form') state.slotAction.inputValue = event.target.value;
+        });
+
+        workspace.addEventListener('change', event => {
+            if (event.target.id === 'directory-status') updateDirectory('status', event.target.value);
+        });
+
+        workspace.addEventListener('submit', event => {
+            event.preventDefault();
+            const form = event.target;
+            if (form.id === 'account-form') return submitAccount(form);
+            if (form.id === 'profile-form') return saveProfile(form);
+            if (form.id === 'vacancy-form') return saveVacancy(form);
+            if (form.id !== 'publish-form' && form.id !== 'slot-edit-form') return;
+            const vacancy = selectedVacancy();
+            if (!ownsVacancy(vacancy)) return;
+            if (form.id === 'slot-edit-form') {
+                const { slotId, kind } = state.slotAction;
+                const slot = slotById(slotId);
+                if (!ownsSelectedSlot(slot)) return;
+                const input = form.elements[kind];
+                state.slotAction.inputValue = input.value;
+                const save = { start: saveReschedule, cutoff: saveCutoffEdit, duration: saveDurationEdit };
+                return save[kind](slot, input);
+            }
+            const schedule = currentSchedule();
+            schedule.draftStart = form.elements.start.value;
+            const durationField = form.elements.duration;
+            schedule.draftDuration = durationField.value;
+            const cutoffField = form.elements.cutoff;
+            schedule.draftCutoff = cutoffField.value;
+            const startsAt = futureStart(schedule.draftStart, 'publish');
+            if (startsAt === null) return;
+            if (!validMinutes(durationField)) {
+                return outcome('publish', 'error', invalidDurationMessage, 'duration');
+            }
+            if (!validMinutes(cutoffField)) {
+                return outcome('publish', 'error', invalidCutoffMessage, 'cutoff');
+            }
+            const slot = {
+                id: state.nextSlotId, vacancyId: vacancy.id, startsAt, durationMinutes: durationField.valueAsNumber,
+                bookingCutoffMinutes: cutoffField.valueAsNumber, cancelledAt: null,
+            };
+            if (bookingClosesAt(slot) <= Date.now()) {
+                return outcome('publish', 'error', 'Запись должна закрываться позже текущего времени.', 'cutoff');
+            }
+            state.nextSlotId++;
+            state.slots.push(slot);
+            schedule.showPast = false;
+            outcome('publish', 'success', 'Слот опубликован и доступен для выбора.');
+        });
+
+        render();
+    </script>
+</body>
+</html>

@@ -1,0 +1,559 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="interview-sequence" name="Конкурентное бронирование">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1720" pageHeight="1304" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Два кандидата подтверждают один слот" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=29;fontColor=#20262B;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="20" width="1648" height="42" />
+        </mxCell>
+        <mxCell id="a" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="45" y="86" width="194" height="54" />
+        </mxCell>
+        <mxCell id="a-name" value="Кандидат A" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#20262B;fontStyle=1;" vertex="1" parent="a" connectable="0">
+          <mxGeometry as="geometry" x="0" y="1" width="194" height="29" />
+        </mxCell>
+        <mxCell id="a-detail" value="Интерфейс" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="a" connectable="0">
+          <mxGeometry as="geometry" x="0" y="28" width="194" height="19" />
+        </mxCell>
+        <mxCell id="a-lifeline" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#ADB8BD;strokeWidth=1.3;startArrow=none;endArrow=none;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="142" y="140" as="sourcePoint" />
+            <mxPoint x="142" y="1190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="b" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="364" y="86" width="194" height="54" />
+        </mxCell>
+        <mxCell id="b-name" value="Кандидат B" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#20262B;fontStyle=1;" vertex="1" parent="b" connectable="0">
+          <mxGeometry as="geometry" x="0" y="1" width="194" height="29" />
+        </mxCell>
+        <mxCell id="b-detail" value="Интерфейс" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="b" connectable="0">
+          <mxGeometry as="geometry" x="0" y="28" width="194" height="19" />
+        </mxCell>
+        <mxCell id="b-lifeline" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#ADB8BD;strokeWidth=1.3;startArrow=none;endArrow=none;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="461" y="140" as="sourcePoint" />
+            <mxPoint x="461" y="1190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app-a" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="730" y="86" width="194" height="54" />
+        </mxCell>
+        <mxCell id="app-a-name" value="recruting" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#20262B;fontStyle=1;" vertex="1" parent="app-a" connectable="0">
+          <mxGeometry as="geometry" x="0" y="1" width="194" height="29" />
+        </mxCell>
+        <mxCell id="app-a-detail" value="Запрос A" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="app-a" connectable="0">
+          <mxGeometry as="geometry" x="0" y="28" width="194" height="19" />
+        </mxCell>
+        <mxCell id="app-a-lifeline" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#ADB8BD;strokeWidth=1.3;startArrow=none;endArrow=none;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="827" y="140" as="sourcePoint" />
+            <mxPoint x="827" y="1190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app-b" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1049" y="86" width="194" height="54" />
+        </mxCell>
+        <mxCell id="app-b-name" value="recruting" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#20262B;fontStyle=1;" vertex="1" parent="app-b" connectable="0">
+          <mxGeometry as="geometry" x="0" y="1" width="194" height="29" />
+        </mxCell>
+        <mxCell id="app-b-detail" value="Запрос B" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="app-b" connectable="0">
+          <mxGeometry as="geometry" x="0" y="28" width="194" height="19" />
+        </mxCell>
+        <mxCell id="app-b-lifeline" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#ADB8BD;strokeWidth=1.3;startArrow=none;endArrow=none;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1146" y="140" as="sourcePoint" />
+            <mxPoint x="1146" y="1190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="db" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1460" y="86" width="194" height="54" />
+        </mxCell>
+        <mxCell id="db-name" value="PostgreSQL" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#20262B;fontStyle=1;" vertex="1" parent="db" connectable="0">
+          <mxGeometry as="geometry" x="0" y="1" width="194" height="52" />
+        </mxCell>
+        <mxCell id="db-lifeline" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#ADB8BD;strokeWidth=1.3;startArrow=none;endArrow=none;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1557" y="140" as="sourcePoint" />
+            <mxPoint x="1557" y="1190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="list-a" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="142" y="186" as="sourcePoint" />
+            <mxPoint x="827" y="186" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="list-a-label" value="&lt;span style=&quot;font-family:Menlo,monospace;font-size:12px&quot;&gt;GET /applicant/vacancy/{vacancyId}/interview-slots&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="155" y="160" width="659" height="23" />
+        </mxCell>
+        <mxCell id="list-db-a" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="827" y="223" as="sourcePoint" />
+            <mxPoint x="1557" y="223" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="list-db-a-label" value="Прочитать отклик и выбрать доступные слоты" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="840" y="197" width="704" height="23" />
+        </mxCell>
+        <mxCell id="list-db-reply-a" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1557" y="257" as="sourcePoint" />
+            <mxPoint x="827" y="257" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="list-db-reply-a-label" value="Список со слотом S" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="840" y="231" width="704" height="23" />
+        </mxCell>
+        <mxCell id="list-reply-a" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="827" y="291" as="sourcePoint" />
+            <mxPoint x="142" y="291" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="list-reply-a-label" value="200 OK, в списке есть слот S" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="155" y="265" width="659" height="23" />
+        </mxCell>
+        <mxCell id="list-b" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="461" y="340" as="sourcePoint" />
+            <mxPoint x="1146" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="list-b-label" value="&lt;span style=&quot;font-family:Menlo,monospace;font-size:12px&quot;&gt;GET /applicant/vacancy/{vacancyId}/interview-slots&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="474" y="314" width="659" height="23" />
+        </mxCell>
+        <mxCell id="list-db-b" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1146" y="377" as="sourcePoint" />
+            <mxPoint x="1557" y="377" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="list-db-b-label" value="Прочитать отклик и выбрать доступные слоты" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1159" y="351" width="385" height="23" />
+        </mxCell>
+        <mxCell id="list-db-reply-b" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1557" y="411" as="sourcePoint" />
+            <mxPoint x="1146" y="411" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="list-db-reply-b-label" value="Список со слотом S" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1159" y="385" width="385" height="23" />
+        </mxCell>
+        <mxCell id="list-reply-b" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1146" y="445" as="sourcePoint" />
+            <mxPoint x="461" y="445" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="list-reply-b-label" value="200 OK, в списке есть слот S" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="474" y="419" width="659" height="23" />
+        </mxCell>
+        <mxCell id="selection" value="Оба выбирают слот S и запоминают его начало и конец." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="156" y="447" width="291" height="38" />
+        </mxCell>
+        <mxCell id="post-a" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="142" y="529" as="sourcePoint" />
+            <mxPoint x="827" y="529" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="post-a-label" value="&lt;span style=&quot;font-family:Menlo,monospace;font-size:12px&quot;&gt;POST /applicant/vacancy/{vacancyId}/interview-slots/{slotId}/bookings&lt;br&gt;?expectedStartsAt=…&amp;amp;expectedEndsAt=…&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="155" y="488" width="659" height="38" />
+        </mxCell>
+        <mxCell id="lock-a" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="827" y="566" as="sourcePoint" />
+            <mxPoint x="1557" y="566" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lock-a-label" value="Начать транзакцию, заблокировать профиль A, затем вакансию" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="840" y="540" width="704" height="23" />
+        </mxCell>
+        <mxCell id="locked-a" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1557" y="600" as="sourcePoint" />
+            <mxPoint x="827" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="locked-a-label" value="Блокировка получена" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="840" y="574" width="704" height="23" />
+        </mxCell>
+        <mxCell id="post-b" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="461" y="647" as="sourcePoint" />
+            <mxPoint x="1146" y="647" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="post-b-label" value="&lt;span style=&quot;font-family:Menlo,monospace;font-size:12px&quot;&gt;POST /applicant/vacancy/{vacancyId}/interview-slots/{slotId}/bookings&lt;br&gt;?expectedStartsAt=…&amp;amp;expectedEndsAt=…&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="474" y="606" width="659" height="38" />
+        </mxCell>
+        <mxCell id="lock-b" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1146" y="690" as="sourcePoint" />
+            <mxPoint x="1557" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lock-b-label" value="Начать транзакцию, заблокировать профиль B&lt;br&gt;и запросить блокировку той же вакансии" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1159" y="649" width="385" height="38" />
+        </mxCell>
+        <mxCell id="check-a" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="827" y="730" as="sourcePoint" />
+            <mxPoint x="1557" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="check-a-label" value="Прочитать отклик, слот и занятость" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="840" y="704" width="704" height="23" />
+        </mxCell>
+        <mxCell id="checked-a" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1557" y="764" as="sourcePoint" />
+            <mxPoint x="827" y="764" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="checked-a-label" value="Слот свободен, по отклику нет записи, время у кандидата свободно" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="840" y="738" width="704" height="23" />
+        </mxCell>
+        <mxCell id="booking-checks" value="Сервис сверяет одобрение отклика, границы интервала, срок записи и состояние слота." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="488" y="725" width="311" height="54" />
+        </mxCell>
+        <mxCell id="insert-a" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="827" y="798" as="sourcePoint" />
+            <mxPoint x="1557" y="798" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="insert-a-label" value="Создать запись с текущей длительностью слота" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="840" y="772" width="704" height="23" />
+        </mxCell>
+        <mxCell id="commit-a" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="827" y="832" as="sourcePoint" />
+            <mxPoint x="1557" y="832" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="commit-a-label" value="&lt;span style=&quot;font-family:Menlo,monospace;font-size:12px&quot;&gt;COMMIT&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="840" y="806" width="704" height="23" />
+        </mxCell>
+        <mxCell id="locked-b" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1557" y="866" as="sourcePoint" />
+            <mxPoint x="1146" y="866" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="locked-b-label" value="Блокировка получена после COMMIT A" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1159" y="840" width="385" height="23" />
+        </mxCell>
+        <mxCell id="created-a" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="827" y="900" as="sourcePoint" />
+            <mxPoint x="142" y="900" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="created-a-label" value="201 Created, подтверждённая запись A" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="155" y="874" width="659" height="23" />
+        </mxCell>
+        <mxCell id="check-b" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1146" y="942" as="sourcePoint" />
+            <mxPoint x="1557" y="942" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="check-b-label" value="Перечитать отклик, слот и занятость" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1159" y="916" width="385" height="23" />
+        </mxCell>
+        <mxCell id="occupied-b" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1557" y="976" as="sourcePoint" />
+            <mxPoint x="1146" y="976" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="occupied-b-label" value="Слот S занят записью A" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1159" y="950" width="385" height="23" />
+        </mxCell>
+        <mxCell id="rollback-b" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1146" y="1010" as="sourcePoint" />
+            <mxPoint x="1557" y="1010" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rollback-b-label" value="&lt;span style=&quot;font-family:Menlo,monospace;font-size:12px&quot;&gt;ROLLBACK&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1159" y="984" width="385" height="23" />
+        </mxCell>
+        <mxCell id="conflict-b" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1146" y="1044" as="sourcePoint" />
+            <mxPoint x="461" y="1044" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="conflict-b-label" value="409 Conflict, слот занят" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="474" y="1018" width="659" height="23" />
+        </mxCell>
+        <mxCell id="refresh-b" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="461" y="1085" as="sourcePoint" />
+            <mxPoint x="1146" y="1085" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="refresh-b-label" value="&lt;span style=&quot;font-family:Menlo,monospace;font-size:12px&quot;&gt;GET /applicant/vacancy/{vacancyId}/interview-slots&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="474" y="1059" width="659" height="23" />
+        </mxCell>
+        <mxCell id="refresh-db" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1146" y="1119" as="sourcePoint" />
+            <mxPoint x="1557" y="1119" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="refresh-db-label" value="Прочитать отклик и выбрать доступные слоты" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1159" y="1093" width="385" height="23" />
+        </mxCell>
+        <mxCell id="refreshed-b" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1146" y="1160" as="sourcePoint" />
+            <mxPoint x="461" y="1160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="refreshed-b-label" value="200 OK, обновлённый список без S" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="474" y="1134" width="659" height="23" />
+        </mxCell>
+        <mxCell id="auth" value="Spring Security проверяет Bearer JWT и роль APPLICANT. Для списка и бронирования требуется свой отклик APPROVED." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="1210" width="1638" height="24" />
+        </mxCell>
+        <mxCell id="invariants" value="Частичные уникальные индексы допускают одну запись без отметки об отмене на слот и одну на отклик." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="1241" width="1638" height="24" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cancellation-sequence" name="Отмена и история">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1570" pageHeight="1029" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Отмена записи и чтение истории" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=29;fontColor=#20262B;fontStyle=1;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="20" width="1498" height="42" />
+        </mxCell>
+        <mxCell id="a" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="43" y="86" width="194" height="54" />
+        </mxCell>
+        <mxCell id="a-name" value="Кандидат" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#20262B;fontStyle=1;" vertex="1" parent="a" connectable="0">
+          <mxGeometry as="geometry" x="0" y="1" width="194" height="29" />
+        </mxCell>
+        <mxCell id="a-detail" value="Интерфейс" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="a" connectable="0">
+          <mxGeometry as="geometry" x="0" y="28" width="194" height="19" />
+        </mxCell>
+        <mxCell id="a-lifeline" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#ADB8BD;strokeWidth=1.3;startArrow=none;endArrow=none;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="140" y="140" as="sourcePoint" />
+            <mxPoint x="140" y="918" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="employer" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="301" y="86" width="194" height="54" />
+        </mxCell>
+        <mxCell id="employer-name" value="Работодатель" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#20262B;fontStyle=1;" vertex="1" parent="employer" connectable="0">
+          <mxGeometry as="geometry" x="0" y="1" width="194" height="29" />
+        </mxCell>
+        <mxCell id="employer-detail" value="Интерфейс" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#48606A;fontStyle=0;" vertex="1" parent="employer" connectable="0">
+          <mxGeometry as="geometry" x="0" y="28" width="194" height="19" />
+        </mxCell>
+        <mxCell id="employer-lifeline" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#ADB8BD;strokeWidth=1.3;startArrow=none;endArrow=none;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="398" y="140" as="sourcePoint" />
+            <mxPoint x="398" y="918" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="app" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="913" y="86" width="194" height="54" />
+        </mxCell>
+        <mxCell id="app-name" value="recruting" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#20262B;fontStyle=1;" vertex="1" parent="app" connectable="0">
+          <mxGeometry as="geometry" x="0" y="1" width="194" height="52" />
+        </mxCell>
+        <mxCell id="app-lifeline" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#ADB8BD;strokeWidth=1.3;startArrow=none;endArrow=none;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1010" y="140" as="sourcePoint" />
+            <mxPoint x="1010" y="918" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="db" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#ADB8BD;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1341" y="86" width="194" height="54" />
+        </mxCell>
+        <mxCell id="db-name" value="PostgreSQL" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#20262B;fontStyle=1;" vertex="1" parent="db" connectable="0">
+          <mxGeometry as="geometry" x="0" y="1" width="194" height="52" />
+        </mxCell>
+        <mxCell id="db-lifeline" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#ADB8BD;strokeWidth=1.3;startArrow=none;endArrow=none;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1438" y="140" as="sourcePoint" />
+            <mxPoint x="1438" y="918" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cancel" value="" style="shape=rectangle;html=1;fillColor=none;strokeColor=#3B606E;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="162" width="1498" height="554" />
+        </mxCell>
+        <mxCell id="cancel-op" value="" style="shape=rectangle;html=1;fillColor=#EDF2F3;strokeColor=#3B606E;container=0;recursiveResize=0;collapsible=0;" vertex="1" parent="cancel" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="49" height="24" />
+        </mxCell>
+        <mxCell id="cancel-operator" value="alt" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=1;" vertex="1" parent="cancel" connectable="0">
+          <mxGeometry as="geometry" x="0" y="0" width="49" height="23" />
+        </mxCell>
+        <mxCell id="cancel-first" value="[Кандидат отменяет свою запись]" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="cancel" connectable="0">
+          <mxGeometry as="geometry" x="61" y="1" width="730" height="24" />
+        </mxCell>
+        <mxCell id="cancel-split" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=none;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="36" y="454" as="sourcePoint" />
+            <mxPoint x="1534" y="454" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cancel-second" value="[Работодатель отменяет запись на свою вакансию]" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="cancel" connectable="0">
+          <mxGeometry as="geometry" x="14" y="296" width="730" height="25" />
+        </mxCell>
+        <mxCell id="cancel-applicant" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="140" y="238" as="sourcePoint" />
+            <mxPoint x="1010" y="238" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cancel-applicant-label" value="&lt;span style=&quot;font-family:Menlo,monospace;font-size:12px&quot;&gt;DELETE /applicant/interview-bookings/{bookingId}&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="153" y="212" width="844" height="23" />
+        </mxCell>
+        <mxCell id="find-owner" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1010" y="278" as="sourcePoint" />
+            <mxPoint x="1438" y="278" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="find-owner-label" value="Прочитать профиль и найти запись кандидата" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1023" y="252" width="402" height="23" />
+        </mxCell>
+        <mxCell id="vacancy" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1438" y="312" as="sourcePoint" />
+            <mxPoint x="1010" y="312" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vacancy-label" value="Идентификатор вакансии записи" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1023" y="286" width="402" height="23" />
+        </mxCell>
+        <mxCell id="cancel-applicant-lock" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1010" y="346" as="sourcePoint" />
+            <mxPoint x="1438" y="346" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cancel-applicant-lock-label" value="Заблокировать вакансию и перечитать свою запись" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1023" y="320" width="402" height="23" />
+        </mxCell>
+        <mxCell id="cancel-applicant-save" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1010" y="395" as="sourcePoint" />
+            <mxPoint x="1438" y="395" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cancel-applicant-save-label" value="Сохранить время отмены и завершить транзакцию" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1023" y="369" width="402" height="23" />
+        </mxCell>
+        <mxCell id="cancel-applicant-reply" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1010" y="430" as="sourcePoint" />
+            <mxPoint x="140" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cancel-applicant-reply-label" value="200 OK, запись с cancelledAt" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="153" y="404" width="844" height="23" />
+        </mxCell>
+        <mxCell id="cancel-employer" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="398" y="519" as="sourcePoint" />
+            <mxPoint x="1010" y="519" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cancel-employer-label" value="&lt;span style=&quot;font-family:Menlo,monospace;font-size:12px&quot;&gt;DELETE /employer/vacancy/{vacancyId}/interview-bookings/{bookingId}&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="411" y="493" width="586" height="23" />
+        </mxCell>
+        <mxCell id="cancel-employer-lock" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1010" y="553" as="sourcePoint" />
+            <mxPoint x="1438" y="553" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cancel-employer-lock-label" value="Заблокировать вакансию и прочитать владельца" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1023" y="527" width="402" height="23" />
+        </mxCell>
+        <mxCell id="load-employer-booking" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1010" y="587" as="sourcePoint" />
+            <mxPoint x="1438" y="587" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="load-employer-booking-label" value="Найти запись в указанной вакансии" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1023" y="561" width="402" height="23" />
+        </mxCell>
+        <mxCell id="cancel-employer-save" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1010" y="635" as="sourcePoint" />
+            <mxPoint x="1438" y="635" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cancel-employer-save-label" value="Отметить отмену у записи и слота&lt;br&gt;и завершить транзакцию" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1023" y="594" width="402" height="38" />
+        </mxCell>
+        <mxCell id="cancel-employer-reply" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1010" y="687" as="sourcePoint" />
+            <mxPoint x="398" y="687" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cancel-employer-reply-label" value="200 OK, запись с cancelledByEmployer = true" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="411" y="661" width="586" height="23" />
+        </mxCell>
+        <mxCell id="history" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="140" y="774" as="sourcePoint" />
+            <mxPoint x="1010" y="774" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="history-label" value="&lt;span style=&quot;font-family:Menlo,monospace;font-size:12px&quot;&gt;GET /applicant/interview-bookings&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="153" y="748" width="844" height="23" />
+        </mxCell>
+        <mxCell id="history-db" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=block;endFill=1;endSize=8;dashed=0;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1010" y="809" as="sourcePoint" />
+            <mxPoint x="1438" y="809" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="history-db-label" value="Найти записи этого кандидата" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#20262B;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1023" y="783" width="402" height="23" />
+        </mxCell>
+        <mxCell id="history-db-reply" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1438" y="843" as="sourcePoint" />
+            <mxPoint x="1010" y="843" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="history-db-reply-label" value="Записи с исходной длительностью и отметками отмены" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="1023" y="817" width="402" height="23" />
+        </mxCell>
+        <mxCell id="history-reply" value="" style="noEdgeStyle=1;rounded=0;html=1;strokeColor=#3B606E;strokeWidth=1.3;startArrow=none;endArrow=open;endFill=0;endSize=8;dashed=1;dashPattern=5 4;" edge="1" parent="1">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint x="1010" y="880" as="sourcePoint" />
+            <mxPoint x="140" y="880" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="history-reply-label" value="200 OK, история с исходными интервалами" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=#FFFFFF;spacing=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="153" y="854" width="844" height="23" />
+        </mxCell>
+        <mxCell id="history-note" value="Окончание в истории вычисляется по длительности в interview_booking. Изменение длительности освобождённого слота влияет на новые записи." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="937" width="1498" height="25" />
+        </mxCell>
+        <mxCell id="cancel-conflict" value="Уже отменённая запись или начавшийся слот дают 409 Conflict." style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;spacing=0;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#48606A;fontStyle=0;" vertex="1" parent="1" connectable="0">
+          <mxGeometry as="geometry" x="36" y="967" width="1498" height="25" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
